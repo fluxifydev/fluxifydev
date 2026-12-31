@@ -1,12 +1,18 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { appendLog, updateCmsDb } from "@/lib/cms-store";
+import {
+  appendLog,
+  getRequestActorHeaders,
+  resolveAdminActor,
+  updateCmsDb,
+} from "@/lib/cms-store";
 import type { CmsProject } from "@/lib/cms-types";
 
 export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const actorHeaders = await getRequestActorHeaders();
   const { id } = await context.params;
   const patch = (await req.json()) as Partial<CmsProject>;
   const numId = Number(id);
@@ -15,7 +21,12 @@ export async function PATCH(
     const idx = db.projects.findIndex((p) => p.id === numId);
     if (idx === -1) return null;
     db.projects[idx] = { ...db.projects[idx], ...patch, id: numId };
-    appendLog(db, "Aslah Jinan", "UPDATED", `Project: ${db.projects[idx].title}`);
+    appendLog(
+      db,
+      resolveAdminActor(db, actorHeaders),
+      "UPDATED",
+      `Project: ${db.projects[idx].title}`
+    );
     return db.projects[idx];
   });
 
@@ -31,6 +42,7 @@ export async function DELETE(
   _req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const actorHeaders = await getRequestActorHeaders();
   const { id } = await context.params;
   const numId = Number(id);
 
@@ -38,7 +50,12 @@ export async function DELETE(
     const target = db.projects.find((p) => p.id === numId);
     if (!target) return null;
     db.projects = db.projects.filter((p) => p.id !== numId);
-    appendLog(db, "Aslah Jinan", "DELETED", `Project: ${target.title}`);
+    appendLog(
+      db,
+      resolveAdminActor(db, actorHeaders),
+      "DELETED",
+      `Project: ${target.title}`
+    );
     return target;
   });
 

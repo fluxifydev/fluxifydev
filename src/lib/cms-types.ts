@@ -57,7 +57,8 @@ export interface CmsTechnology {
   order: number;
   name: string;
   category: string;
-  icon: string;
+  icon?: string;
+  fontType?: "display" | "headline";
   row: 1 | 2;
   accent?: boolean;
 }
@@ -68,7 +69,7 @@ export interface CmsTeamMember {
   role: string;
   bio: string;
   photo: string;
-  social: string;
+  social?: string;
   links: { label: string; href: string }[];
 }
 

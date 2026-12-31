@@ -45,6 +45,40 @@ async function getOptionalRequestToken(explicitToken?: string): Promise<string |
   return undefined;
 }
 
+export async function getRequestActorHeaders(): Promise<{
+  email?: string;
+  name?: string;
+}> {
+  try {
+    const hdrs = await headers();
+    const email = hdrs.get("x-admin-email")?.trim() || undefined;
+    const name = hdrs.get("x-admin-name")?.trim() || undefined;
+    return { email, name };
+  } catch {
+    return {};
+  }
+}
+
+export function resolveAdminActor(
+  db: CmsDatabase,
+  actorHeaders?: { email?: string; name?: string },
+  fallback = "Admin"
+): string {
+  if (actorHeaders?.email) {
+    const found = db.admins.find(
+      (a) => a.email.toLowerCase() === actorHeaders.email!.toLowerCase()
+    );
+    if (found?.name?.trim()) return found.name.trim();
+  }
+  if (actorHeaders?.name?.trim()) {
+    return actorHeaders.name.trim();
+  }
+  if (actorHeaders?.email) {
+    return actorHeaders.email.split("@")[0] || fallback;
+  }
+  return fallback;
+}
+
 function normalizeDbShape(parsed: Partial<CmsDatabase>): CmsDatabase {
   return {
     ...CMS_SEED,

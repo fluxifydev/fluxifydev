@@ -1,12 +1,27 @@
 import type { Metadata } from "next";
 import KineticCursor from "@/components/KineticCursor";
+import { readCmsDb } from "@/lib/cms-store";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "FLUXIFYDEV — Experimental Kinetic Typography Digital Agency",
-  description:
-    "Creative digital agency in Kerala, India crafting kinetic, high-converting websites for ambitious businesses.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const db = await readCmsDb();
+  const title =
+    db.settings.siteTitle ||
+    "FLUXIFYDEV — Experimental Kinetic Typography Digital Agency";
+  const description =
+    db.settings.metaDescription ||
+    "Creative digital agency in Kerala, India crafting kinetic, high-converting websites for ambitious businesses.";
+
+  return {
+    title,
+    description,
+    icons: {
+      icon: "/images/fluxifydev-logo.jpg",
+      shortcut: "/images/fluxifydev-logo.jpg",
+      apple: "/images/fluxifydev-logo.jpg",
+    },
+  };
+}
 
 export default function RootLayout({
   children,

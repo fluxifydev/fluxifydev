@@ -1,10 +1,16 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { appendLog, updateCmsDb } from "@/lib/cms-store";
+import {
+  appendLog,
+  getRequestActorHeaders,
+  resolveAdminActor,
+  updateCmsDb,
+} from "@/lib/cms-store";
 import type { CmsProject } from "@/lib/cms-types";
 
 export async function POST(req: Request) {
   try {
+    const actorHeaders = await getRequestActorHeaders();
     const body = (await req.json()) as Partial<CmsProject>;
     const title = String(body.title || "").trim();
     const category = String(body.category || "").trim();
@@ -17,6 +23,7 @@ export async function POST(req: Request) {
     }
 
     const { result } = await updateCmsDb((db) => {
+      const actor = resolveAdminActor(db, actorHeaders);
       if (body.id) {
         const idx = db.projects.findIndex((p) => p.id === Number(body.id));
         if (idx !== -1) {
@@ -26,7 +33,7 @@ export async function POST(req: Request) {
             title,
             category,
           };
-          appendLog(db, "Aslah Jinan", "UPDATED", `Project: ${title}`);
+          appendLog(db, actor, "UPDATED", `Project: ${title}`);
           return db.projects[idx];
         }
       }
@@ -46,7 +53,7 @@ export async function POST(req: Request) {
         status: body.status === "Draft" ? "Draft" : "Published",
       };
       db.projects.push(nextProject);
-      appendLog(db, "Aslah Jinan", "CREATED", `Project: ${title}`);
+      appendLog(db, actor, "CREATED", `Project: ${title}`);
       return nextProject;
     });
 

@@ -6,11 +6,13 @@ import { readCmsDb } from "@/lib/cms-store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "About Us — FLUXIFYDEV Kinetic Typography Digital Agency",
-  description:
-    "Meet the FLUXIFYDEV team in Kerala, India and explore our strategy-first digital craft.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const db = await readCmsDb();
+  return {
+    title: `About Us — ${db.settings.siteTitle}`,
+    description: db.settings.metaDescription,
+  };
+}
 
 export default async function AboutPage() {
   const db = await readCmsDb();
@@ -171,6 +173,28 @@ export default async function AboutPage() {
                   <p className="font-label text-label-sm text-primary uppercase tracking-widest mt-gutter-xs">
                     {member.role}
                   </p>
+                  <div className="flex flex-wrap items-center gap-gutter-md mt-gutter-md pt-gutter-sm border-t border-border">
+                    {(member.links || []).map((lnk, lIdx) => {
+                      const rawHref = (lnk.href || "").trim();
+                      const safeHref =
+                        !rawHref ||
+                        /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(rawHref)
+                          ? rawHref || "#"
+                          : `https://${rawHref}`;
+                      const isExt = /^https?:\/\//i.test(safeHref);
+                      return (
+                        <a
+                          key={`${lnk.label}-${lIdx}`}
+                          href={safeHref}
+                          target={isExt ? "_blank" : undefined}
+                          rel={isExt ? "noopener noreferrer" : undefined}
+                          className="font-label text-label-sm text-on-surface-variant hover:text-primary uppercase"
+                        >
+                          {lnk.label}
+                        </a>
+                      );
+                    })}
+                  </div>
                 </article>
               ))}
             </div>

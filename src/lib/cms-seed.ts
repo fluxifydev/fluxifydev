@@ -308,14 +308,14 @@ export const CMS_SEED: CmsDatabase = {
     },
   ],
   technologies: [
-    { id: 1, order: 1, name: "PYTHON", category: "Automation", icon: "terminal", row: 1, accent: true },
-    { id: 2, order: 2, name: "HTML5", category: "Semantic", icon: "code", row: 1, accent: false },
-    { id: 3, order: 3, name: "CSS3", category: "Design", icon: "palette", row: 1, accent: true },
-    { id: 4, order: 4, name: "JAVASCRIPT", category: "UX", icon: "bolt", row: 1, accent: false },
-    { id: 5, order: 5, name: "REACT", category: "UI Apps", icon: "animation", row: 2, accent: true },
-    { id: 6, order: 6, name: "VUE", category: "Reactive", icon: "draw", row: 2, accent: false },
-    { id: 7, order: 7, name: "NODE.JS", category: "APIs", icon: "dns", row: 2, accent: false },
-    { id: 8, order: 8, name: "C++", category: "Performance", icon: "storage", row: 2, accent: true },
+    { id: 1, order: 1, name: "PYTHON", category: "Automation", icon: "terminal", fontType: "display", row: 1, accent: true },
+    { id: 2, order: 2, name: "HTML5", category: "Semantic", icon: "code", fontType: "headline", row: 1, accent: false },
+    { id: 3, order: 3, name: "CSS3", category: "Design", icon: "palette", fontType: "display", row: 1, accent: true },
+    { id: 4, order: 4, name: "JAVASCRIPT", category: "UX", icon: "bolt", fontType: "headline", row: 1, accent: false },
+    { id: 5, order: 5, name: "REACT", category: "UI Apps", icon: "animation", fontType: "display", row: 2, accent: true },
+    { id: 6, order: 6, name: "VUE", category: "Reactive", icon: "draw", fontType: "display", row: 2, accent: false },
+    { id: 7, order: 7, name: "NODE.JS", category: "APIs", icon: "dns", fontType: "headline", row: 2, accent: false },
+    { id: 8, order: 8, name: "C++", category: "Performance", icon: "storage", fontType: "display", row: 2, accent: true },
   ],
   team: [
     {

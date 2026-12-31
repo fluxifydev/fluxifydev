@@ -7,12 +7,19 @@ import {
   listCloudinaryResources,
   uploadToCloudinary,
 } from "@/lib/cloudinary";
-import { appendLog, readCmsDb, updateCmsDb } from "@/lib/cms-store";
+import {
+  appendLog,
+  getRequestActorHeaders,
+  readCmsDb,
+  resolveAdminActor,
+  updateCmsDb,
+} from "@/lib/cms-store";
 import type { CmsMediaItem } from "@/lib/cms-types";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
+  const actorHeaders = await getRequestActorHeaders();
   const { searchParams } = new URL(req.url);
   const sync = searchParams.get("sync") === "1";
   const cfg = getCloudinaryConfig();
@@ -47,7 +54,12 @@ export async function GET(req: Request) {
         }
 
         if (added > 0) {
-          appendLog(curr, "Aslah Jinan", "SYNCED", `${added} Cloudinary asset(s)`);
+          appendLog(
+            curr,
+            resolveAdminActor(curr, actorHeaders),
+            "SYNCED",
+            `${added} Cloudinary asset(s)`
+          );
         }
         return added;
       });
@@ -79,6 +91,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const actorHeaders = await getRequestActorHeaders();
     const formData = await req.formData();
     const file = formData.get("file");
     const rawType = String(formData.get("type") || "project");
@@ -106,7 +119,12 @@ export async function POST(req: Request) {
         source: "cloudinary",
       };
       db.media.unshift(entry);
-      appendLog(db, "Aslah Jinan", "UPLOADED", `${entry.name} (Cloudinary)`);
+      appendLog(
+        db,
+        resolveAdminActor(db, actorHeaders),
+        "UPLOADED",
+        `${entry.name} (Cloudinary)`
+      );
       return entry;
     });
 
@@ -121,6 +139,7 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const actorHeaders = await getRequestActorHeaders();
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   if (!id) {
@@ -138,7 +157,12 @@ export async function DELETE(req: Request) {
       }
     }
     db.media = db.media.filter((m) => m.id !== id);
-    appendLog(db, "Aslah Jinan", "DELETED", `Media: ${target.name}`);
+    appendLog(
+      db,
+      resolveAdminActor(db, actorHeaders),
+      "DELETED",
+      `Media: ${target.name}`
+    );
     return target;
   });
 

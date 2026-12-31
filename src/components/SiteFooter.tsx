@@ -25,9 +25,16 @@ export default function SiteFooter({
       <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-2xl border-b border-border">
           <div>
-            <span className="font-label text-label-sm text-primary uppercase tracking-widest block mb-gutter-md">
-              {settings.wordmark}
-            </span>
+            <div className="flex items-center gap-gutter-sm mb-gutter-md">
+              <img
+                src="/images/fluxifydev-logo.jpg"
+                alt={`${settings.wordmark} mark`}
+                className="w-7 h-7 rounded-md object-cover shrink-0"
+              />
+              <span className="font-label text-label-sm text-primary uppercase tracking-widest">
+                {settings.wordmark}
+              </span>
+            </div>
             <p className="font-body text-body-md text-on-surface-variant max-w-xs">
               Creative digital agency in {settings.address} crafting kinetic, high-converting websites for ambitious businesses.
             </p>
@@ -142,9 +149,16 @@ export default function SiteFooter({
       </div>
 
       <div className="w-full px-gutter-md md:px-page-margin pt-gutter-md pb-0 select-none overflow-hidden">
-        <div className="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-tighter leading-none text-center w-full opacity-95">
-          {wordStart}
-          <span className="text-primary">{wordEnd}</span>
+        <div className="flex items-center justify-center gap-gutter-sm md:gap-gutter-lg w-full opacity-95">
+          <img
+            src="/images/fluxifydev-logo.jpg"
+            alt={`${settings.wordmark} logo`}
+            className="w-8 h-8 sm:w-12 sm:h-12 md:w-20 md:h-20 rounded-lg sm:rounded-xl md:rounded-2xl object-cover shrink-0"
+          />
+          <div className="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-tighter leading-none">
+            {wordStart}
+            <span className="text-primary">{wordEnd}</span>
+          </div>
         </div>
       </div>
     </footer>

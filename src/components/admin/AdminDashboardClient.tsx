@@ -7,10 +7,11 @@ import {
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
   type User,
 } from "firebase/auth";
 import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
-import { adminFetch } from "@/lib/admin-fetch";
+import { adminFetch, setAdminActorName } from "@/lib/admin-fetch";
 import type {
   CmsDatabase,
   CmsFaq,
@@ -38,6 +39,7 @@ type AdminView =
   | "testimonials"
   | "media-library"
   | "website-settings"
+  | "admins"
   | "activity-logs";
 
 const VIEW_TITLES: Record<AdminView, string> = {
@@ -52,6 +54,7 @@ const VIEW_TITLES: Record<AdminView, string> = {
   testimonials: "TESTIMONIALS",
   "media-library": "MEDIA LIBRARY",
   "website-settings": "WEBSITE SETTINGS",
+  admins: "ADMINS",
   "activity-logs": "ACTIVITY LOGS",
 };
 
@@ -88,6 +91,7 @@ const NAV_GROUPS: {
     group: "System",
     items: [
       { id: "website-settings", label: "Website Settings", icon: "settings" },
+      { id: "admins", label: "Admins", icon: "manage_accounts" },
       { id: "activity-logs", label: "Activity Logs", icon: "history" },
     ],
   },
@@ -271,8 +275,8 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
       )
     : undefined;
   const activeAdminName =
-    firebaseUser?.displayName ||
     matchedAdminRecord?.name ||
+    firebaseUser?.displayName ||
     firebaseUser?.email?.split("@")[0] ||
     "Administrator";
   const activeAdminRole =
@@ -283,6 +287,49 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() || "")
     .join("");
+
+  const [myAdminNameDraft, setMyAdminNameDraft] = useState(activeAdminName);
+  const [savingAdminName, setSavingAdminName] = useState(false);
+
+  useEffect(() => {
+    setMyAdminNameDraft(activeAdminName);
+    setAdminActorName(activeAdminName);
+  }, [activeAdminName]);
+
+  async function handleSaveMyAdminName(e: React.FormEvent) {
+    e.preventDefault();
+    if (!firebaseUser?.email) return;
+    const trimmed = myAdminNameDraft.trim();
+    if (!trimmed) {
+      showToast("Name cannot be empty", "error");
+      return;
+    }
+    setSavingAdminName(true);
+    setSyncing(true);
+    try {
+      await updateProfile(firebaseUser, { displayName: trimmed }).catch(() => undefined);
+      setAdminActorName(trimmed);
+      const res = await adminFetch("/api/cms/admin-profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update admin name");
+      }
+      await refreshDb();
+      showToast(`Saved display name as "${trimmed}"`);
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : "Failed to save admin name",
+        "error"
+      );
+    } finally {
+      setSavingAdminName(false);
+      setSyncing(false);
+    }
+  }
 
   // Confirm delete modal
   const [confirmState, setConfirmState] = useState<{
@@ -364,6 +411,7 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
   const [qField4, setQField4] = useState("");
   const [qSelect, setQSelect] = useState("1");
   const [qBool, setQBool] = useState(true);
+  const [qTeamLinks, setQTeamLinks] = useState<Array<{ label: string; href: string }>>([]);
 
   function showToast(message: string, type: "success" | "error" = "success") {
     const id = Date.now() + Math.random();
@@ -638,10 +686,18 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
       setEditingCollectionId(null);
       setQField1("");
       setQField2("");
-      setQField3("");
+      setQField3(type === "technologies" ? "display" : "");
       setQField4(type === "team" ? "/images/team_nazal_rahman.png" : "");
       setQSelect(type === "technologies" ? "1" : "");
       setQBool(true);
+      setQTeamLinks(
+        type === "team"
+          ? [
+              { label: "GITHUB", href: "" },
+              { label: "LINKEDIN", href: "" },
+            ]
+          : []
+      );
       return;
     }
 
@@ -650,7 +706,18 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
       const t = existing as CmsTechnology;
       setQField1(t.name);
       setQField2(t.category);
-      setQField3(t.icon);
+      const inferredFont =
+        t.fontType ||
+        (t.row === 2
+          ? t.order === 5 || t.id === 5
+            ? "display"
+            : t.accent
+            ? "display"
+            : "headline"
+          : t.accent
+          ? "display"
+          : "headline");
+      setQField3(inferredFont);
       setQField4("");
       setQSelect(String(t.row || 1));
       setQBool(Boolean(t.accent));
@@ -660,7 +727,12 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
       setQField2(m.role);
       setQField3(m.bio);
       setQField4(m.photo);
-      setQSelect(m.social);
+      setQSelect("");
+      setQTeamLinks(
+        Array.isArray(m.links) && m.links.length > 0
+          ? m.links.map((l) => ({ label: l.label || "", href: l.href || "" }))
+          : [{ label: "", href: "" }]
+      );
       setQBool(true);
     } else if (type === "faqs") {
       const f = existing as CmsFaq;
@@ -686,7 +758,7 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
       technologies: {
         name: qField1.trim(),
         category: qField2.trim() || "Tooling",
-        icon: qField3.trim() || "bolt",
+        fontType: qField3 === "headline" ? "headline" : "display",
         row: Number(qSelect) === 2 ? 2 : 1,
         accent: qBool,
       },
@@ -695,7 +767,9 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
         role: qField2.trim() || "Specialist",
         bio: qField3.trim() || "Creative digital specialist at FLUXIFYDEV.",
         photo: qField4 || "/images/team_nazal_rahman.png",
-        social: qSelect.trim() || "@fluxifydev",
+        links: qTeamLinks
+          .map((lnk) => ({ label: lnk.label.trim(), href: lnk.href.trim() }))
+          .filter((lnk) => lnk.label && lnk.href),
       },
       faqs: {
         q: qField1.trim(),
@@ -2412,45 +2486,60 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-                {db.technologies.map((t) => (
-                  <div
-                    key={t.id}
-                    className="bg-surface-container border border-border p-gutter-lg flex items-center justify-between gap-gutter-md"
-                  >
-                    <div className="flex items-center gap-gutter-md min-w-0">
-                      <span className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-primary shrink-0">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          {t.icon}
+                {db.technologies.map((t) => {
+                  const fontType =
+                    t.fontType ||
+                    (t.row === 2
+                      ? t.order === 5 || t.id === 5
+                        ? "display"
+                        : t.accent
+                        ? "display"
+                        : "headline"
+                      : t.accent
+                      ? "display"
+                      : "headline");
+                  return (
+                    <div
+                      key={t.id}
+                      className="bg-surface-container border border-border p-gutter-lg flex items-center justify-between gap-gutter-md"
+                    >
+                      <div className="flex items-center gap-gutter-md min-w-0">
+                        <span
+                          className={`w-10 h-10 bg-surface border border-border flex items-center justify-center text-primary shrink-0 text-subhead-md ${
+                            fontType === "headline" ? "font-headline" : "font-display"
+                          }`}
+                        >
+                          Aa
                         </span>
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-headline text-subhead-md text-on-surface uppercase truncate">
-                          {t.name}
-                        </div>
-                        <div className="font-label text-label-sm text-secondary-typography uppercase truncate">
-                          {t.category}
+                        <div className="min-w-0">
+                          <div className="font-headline text-subhead-md text-on-surface uppercase truncate">
+                            {t.name}
+                          </div>
+                          <div className="font-label text-label-sm text-secondary-typography uppercase truncate">
+                            {t.category} • {fontType === "headline" ? "Space Grotesk" : "Archivo Black"}
+                          </div>
                         </div>
                       </div>
+                      <div className="flex items-center gap-gutter-xs shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => openCollectionModal("technologies", t)}
+                          className="px-gutter-sm py-1 bg-surface border border-border text-on-surface hover:border-primary hover:text-primary font-label text-label-sm uppercase"
+                        >
+                          EDIT
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteCollectionItem("technologies", t.id, t.name)}
+                          aria-label={`Remove ${t.name}`}
+                          className="w-8 h-8 bg-surface border border-border text-on-surface-variant hover:text-error hover:border-error inline-flex items-center justify-center"
+                        >
+                          <span className="material-symbols-outlined text-body-lg">close</span>
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-gutter-xs shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => openCollectionModal("technologies", t)}
-                        className="px-gutter-sm py-1 bg-surface border border-border text-on-surface hover:border-primary hover:text-primary font-label text-label-sm uppercase"
-                      >
-                        EDIT
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => deleteCollectionItem("technologies", t.id, t.name)}
-                        aria-label={`Remove ${t.name}`}
-                        className="w-8 h-8 bg-surface border border-border text-on-surface-variant hover:text-error hover:border-error inline-flex items-center justify-center"
-                      >
-                        <span className="material-symbols-outlined text-body-lg">close</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           )}
@@ -2523,9 +2612,16 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                         </div>
                       </div>
                       <p className="font-body text-body-md text-on-surface-variant">{m.bio}</p>
-                      <span className="font-label text-label-sm text-secondary-typography">
-                        {m.social}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                        {(m.links || []).map((lnk, lIdx) => (
+                          <span
+                            key={`${lnk.label}-${lIdx}`}
+                            className="px-gutter-xs py-0.5 bg-surface border border-border font-label text-label-sm text-secondary-typography uppercase"
+                          >
+                            {lnk.label}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -3166,7 +3262,7 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                   <h3 className="font-headline text-subhead-lg text-on-surface uppercase border-b border-border pb-gutter-sm">
                     CONTACT &amp; HOURS
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div className="flex flex-col gap-gutter-md">
                     <label className="flex flex-col gap-gutter-xs">
                       <span className="font-label text-label-sm text-on-surface-variant uppercase">
                         Contact Email
@@ -3183,23 +3279,40 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                         className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
                       />
                     </label>
-                    <label className="flex flex-col gap-gutter-xs">
-                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                        Phone / WhatsApp
-                      </span>
-                      <input
-                        type="text"
-                        value={settingsDraft.phone}
-                        onChange={(e) =>
-                          setSettingsDraft({
-                            ...settingsDraft,
-                            phone: e.target.value,
-                            whatsapp: e.target.value,
-                          })
-                        }
-                        className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                      />
-                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                      <label className="flex flex-col gap-gutter-xs">
+                        <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                          Phone Number
+                        </span>
+                        <input
+                          type="text"
+                          value={settingsDraft.phone}
+                          onChange={(e) =>
+                            setSettingsDraft({
+                              ...settingsDraft,
+                              phone: e.target.value,
+                            })
+                          }
+                          className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                        />
+                      </label>
+                      <label className="flex flex-col gap-gutter-xs">
+                        <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                          WhatsApp Number
+                        </span>
+                        <input
+                          type="text"
+                          value={settingsDraft.whatsapp}
+                          onChange={(e) =>
+                            setSettingsDraft({
+                              ...settingsDraft,
+                              whatsapp: e.target.value,
+                            })
+                          }
+                          className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                        />
+                      </label>
+                    </div>
                   </div>
                   <label className="flex flex-col gap-gutter-xs">
                     <span className="font-label text-label-sm text-on-surface-variant uppercase">
@@ -3269,7 +3382,141 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
             </section>
           )}
 
-          {/* 12. ACTIVITY LOGS */}
+          {/* 12. ADMINS */}
+          {activeView === "admins" && (
+            <section className="flex flex-col gap-gutter-xl">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border pb-gutter-lg">
+                <div>
+                  <span className="font-label text-label-sm text-primary uppercase tracking-widest">
+                    SIGNED-IN IDENTITY
+                  </span>
+                  <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase mt-gutter-xs">
+                    ADMINS
+                  </h2>
+                </div>
+                <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                  ACTIVE SESSION: {firebaseUser?.email}
+                </span>
+              </div>
+
+              <div className="bg-surface-container border border-primary p-gutter-lg flex flex-col gap-gutter-md">
+                <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+                  <div>
+                    <span className="font-label text-label-sm text-primary uppercase tracking-widest block">
+                      YOUR PROFILE ({firebaseUser?.email})
+                    </span>
+                    <h3 className="font-headline text-subhead-lg text-on-surface uppercase mt-gutter-xs">
+                      {activeAdminName}
+                    </h3>
+                  </div>
+                  <span className="px-gutter-sm py-0.5 bg-primary text-on-primary font-label text-label-sm uppercase">
+                    ONLY YOU CAN EDIT YOUR NAME
+                  </span>
+                </div>
+
+                <form
+                  onSubmit={handleSaveMyAdminName}
+                  className="flex flex-col sm:flex-row sm:items-end gap-gutter-md"
+                >
+                  <label className="flex-1 flex flex-col gap-gutter-xs">
+                    <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                      Display Name (Shown in Top-Right Corner &amp; Activity Logs)
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={myAdminNameDraft}
+                      onChange={(e) => setMyAdminNameDraft(e.target.value)}
+                      placeholder="Enter your name"
+                      className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                    />
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={savingAdminName}
+                    className="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-none font-label text-label-lg uppercase disabled:opacity-60"
+                  >
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      save
+                    </span>
+                    <span>{savingAdminName ? "SAVING..." : "SAVE NAME"}</span>
+                  </button>
+                </form>
+              </div>
+
+              <div className="bg-surface-container border border-border overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-border bg-surface-container-low">
+                      <th className="p-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+                        Name
+                      </th>
+                      <th className="p-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+                        Email
+                      </th>
+                      <th className="p-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+                        Role
+                      </th>
+                      <th className="p-gutter-md font-label text-label-sm text-on-surface-variant uppercase text-right">
+                        Access
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {(matchedAdminRecord
+                      ? db.admins
+                      : [
+                          {
+                            id: 0,
+                            name: activeAdminName,
+                            email: firebaseUser?.email || "",
+                            role: "ADMIN",
+                            permissions: "Full CMS Access",
+                            twoFactor: true,
+                            lastActive: "Just now",
+                          },
+                          ...db.admins,
+                        ]
+                    ).map((a) => {
+                      const isCurrentUser =
+                        Boolean(firebaseUser?.email) &&
+                        a.email.toLowerCase() === firebaseUser!.email!.toLowerCase();
+                      return (
+                        <tr key={`${a.id}-${a.email}`} className="hover:bg-surface-container-high">
+                          <td className="p-gutter-md font-body text-body-md text-on-surface font-medium">
+                            {isCurrentUser ? activeAdminName : a.name}
+                          </td>
+                          <td className="p-gutter-md font-body text-body-md text-on-surface-variant">
+                            {a.email}
+                          </td>
+                          <td className="p-gutter-md">
+                            <span
+                              className={`px-gutter-sm py-0.5 font-label text-label-sm uppercase ${
+                                isCurrentUser
+                                  ? "bg-primary text-on-primary"
+                                  : "bg-surface border border-border text-on-surface-variant"
+                              }`}
+                            >
+                              {a.role}
+                            </span>
+                          </td>
+                          <td className="p-gutter-md text-right font-label text-label-sm uppercase">
+                            {isCurrentUser ? (
+                              <span className="text-primary">YOU • EDITABLE ABOVE</span>
+                            ) : (
+                              <span className="text-on-surface-variant">LOCKED</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 13. ACTIVITY LOGS */}
           {activeView === "activity-logs" && (
             <section className="flex flex-col gap-gutter-xl">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border pb-gutter-lg">
@@ -3632,30 +3879,35 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
               </label>
 
               {quickModal !== "faqs" && (
-                <label className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                    {quickModal === "technologies"
-                      ? "Material Icon Name (e.g. bolt, code, palette)"
-                      : quickModal === "team"
-                      ? "Bio"
-                      : "Client Quote"}
-                  </span>
-                  {quickModal === "team" || quickModal === "testimonials" ? (
-                    <textarea
-                      rows={3}
-                      value={qField3}
-                      onChange={(e) => setQField3(e.target.value)}
-                      className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                    />
+                <div className="flex flex-col gap-gutter-xs">
+                  {quickModal === "technologies" ? (
+                    <label className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                        Font Type (Used in Tech Marquee)
+                      </span>
+                      <select
+                        value={qField3 === "headline" ? "headline" : "display"}
+                        onChange={(e) => setQField3(e.target.value)}
+                        className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                      >
+                        <option value="display">Archivo Black (Display Font)</option>
+                        <option value="headline">Space Grotesk (Headline Font)</option>
+                      </select>
+                    </label>
                   ) : (
-                    <input
-                      type="text"
-                      value={qField3}
-                      onChange={(e) => setQField3(e.target.value)}
-                      className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                    />
+                    <label className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                        {quickModal === "team" ? "Bio" : "Client Quote"}
+                      </span>
+                      <textarea
+                        rows={3}
+                        value={qField3}
+                        onChange={(e) => setQField3(e.target.value)}
+                        className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                      />
+                    </label>
                   )}
-                </label>
+                </div>
               )}
 
               {quickModal === "technologies" && (
@@ -3688,7 +3940,7 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
               )}
 
               {quickModal === "team" && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div className="flex flex-col gap-gutter-md">
                   <label className="flex flex-col gap-gutter-xs">
                     <span className="font-label text-label-sm text-on-surface-variant uppercase">
                       Portrait Photo
@@ -3705,18 +3957,63 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                       ))}
                     </select>
                   </label>
-                  <label className="flex flex-col gap-gutter-xs">
-                    <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                      Social Handle
-                    </span>
-                    <input
-                      type="text"
-                      value={qSelect}
-                      onChange={(e) => setQSelect(e.target.value)}
-                      placeholder="@handle"
-                      className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                    />
-                  </label>
+
+                  <div className="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                        Social Links (Shown Below Member Card)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setQTeamLinks((prev) => [...prev, { label: "", href: "" }])
+                        }
+                        className="px-gutter-sm py-1 bg-surface border border-border text-primary hover:border-primary font-label text-label-sm uppercase"
+                      >
+                        + ADD SOCIAL
+                      </button>
+                    </div>
+                    {qTeamLinks.map((lnk, lIdx) => (
+                      <div key={lIdx} className="grid grid-cols-12 gap-gutter-sm items-center">
+                        <input
+                          type="text"
+                          value={lnk.label}
+                          onChange={(e) =>
+                            setQTeamLinks((prev) =>
+                              prev.map((item, idx) =>
+                                idx === lIdx ? { ...item, label: e.target.value } : item
+                              )
+                            )
+                          }
+                          placeholder="Label (e.g. GITHUB)"
+                          className="col-span-5 bg-surface text-on-surface border border-border px-gutter-sm py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                        />
+                        <input
+                          type="text"
+                          value={lnk.href}
+                          onChange={(e) =>
+                            setQTeamLinks((prev) =>
+                              prev.map((item, idx) =>
+                                idx === lIdx ? { ...item, href: e.target.value } : item
+                              )
+                            )
+                          }
+                          placeholder="https://..."
+                          className="col-span-6 bg-surface text-on-surface border border-border px-gutter-sm py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQTeamLinks((prev) => prev.filter((_, idx) => idx !== lIdx))
+                          }
+                          aria-label="Remove social link"
+                          className="col-span-1 h-10 bg-surface border border-border text-error hover:border-error inline-flex items-center justify-center"
+                        >
+                          <span className="material-symbols-outlined text-body-md">close</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 

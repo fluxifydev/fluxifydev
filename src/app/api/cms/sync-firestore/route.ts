@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { readCmsDb, readLocalCmsDb, writeLocalCmsDb } from "@/lib/cms-store";
 import type { WebsiteContent } from "@/lib/cms-types";
-import { fsGetDoc, syncWholeDbToFirestore } from "@/lib/firestore-rest";
+import { fsGetDoc, fsSetDoc, syncWholeDbToFirestore } from "@/lib/firestore-rest";
 
 export const dynamic = "force-dynamic";
 
@@ -65,12 +65,58 @@ export async function POST(req: Request) {
     });
   }
 
+  // Ensure existing Firestore technology records get explicit fontType if missing
+  // and team records omit deprecated social handle field
   const freshDb = await readCmsDb(idToken);
+  const schemaUpdates: Array<Promise<boolean>> = [];
+
+  for (const t of freshDb.technologies) {
+    if (!t.fontType) {
+      const nextFontType: "display" | "headline" =
+        t.row === 2
+          ? t.order === 5 || t.id === 5
+            ? "display"
+            : t.accent
+            ? "display"
+            : "headline"
+          : t.accent
+          ? "display"
+          : "headline";
+      t.fontType = nextFontType;
+      schemaUpdates.push(
+        fsSetDoc(
+          "technologies",
+          String(t.id),
+          { ...t } as unknown as Record<string, unknown>,
+          idToken
+        )
+      );
+    }
+  }
+
+  for (const m of freshDb.team) {
+    if ("social" in m && m.social !== undefined) {
+      delete m.social;
+      schemaUpdates.push(
+        fsSetDoc(
+          "team",
+          String(m.id),
+          { ...m } as unknown as Record<string, unknown>,
+          idToken
+        )
+      );
+    }
+  }
+
+  if (schemaUpdates.length > 0) {
+    await Promise.all(schemaUpdates);
+  }
+
   await writeLocalCmsDb(freshDb);
   return NextResponse.json({
     synced: true,
     seeded: false,
-    uploaded: 0,
+    uploaded: schemaUpdates.length,
     failed: 0,
     db: freshDb,
   });

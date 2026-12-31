@@ -6,11 +6,13 @@ import { readCmsDb } from "@/lib/cms-store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Services — FLUXIFYDEV Kinetic Typography Digital Agency",
-  description:
-    "Explore web design, frontend development, responsive design, and SEO optimization capabilities from FLUXIFYDEV.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const db = await readCmsDb();
+  return {
+    title: `Services — ${db.settings.siteTitle}`,
+    description: db.settings.metaDescription,
+  };
+}
 
 export default async function ServicesOverviewPage() {
   const db = await readCmsDb();

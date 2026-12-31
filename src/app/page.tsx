@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HomeContactForm from "@/components/HomeContactForm";
 import { KineticRevealObserver, SplitKineticWord } from "@/components/KineticMotion";
@@ -6,6 +7,14 @@ import SiteHeader from "@/components/SiteHeader";
 import { readCmsDb } from "@/lib/cms-store";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const db = await readCmsDb();
+  return {
+    title: db.settings.siteTitle,
+    description: db.settings.metaDescription,
+  };
+}
 
 export default async function HomePage() {
   const db = await readCmsDb();
@@ -233,29 +242,37 @@ export default async function HomePage() {
           <div className="marquee-wrap border-y border-border py-gutter-lg overflow-hidden">
             <div className="animate-marquee-left items-baseline gap-gutter-2xl">
               {[0, 1].map((dup) =>
-                techRow1.map((t) => (
-                  <div
-                    key={`r1-${dup}-${t.id}`}
-                    className="flex items-baseline gap-gutter-sm whitespace-nowrap"
-                  >
-                    <span
-                      className={`text-display-lg-mobile md:text-display-lg hover:text-primary transition-colors ${
-                        t.accent
-                          ? "font-display text-on-surface"
-                          : "font-headline text-on-surface-variant"
-                      }`}
+                techRow1.map((t) => {
+                  const fontCls =
+                    t.fontType === "headline"
+                      ? "font-headline"
+                      : t.fontType === "display"
+                      ? "font-display"
+                      : t.accent
+                      ? "font-display"
+                      : "font-headline";
+                  return (
+                    <div
+                      key={`r1-${dup}-${t.id}`}
+                      className="flex items-baseline gap-gutter-sm whitespace-nowrap"
                     >
-                      {t.name}
-                    </span>
-                    <span
-                      className={`font-label text-label-sm uppercase ${
-                        t.accent ? "text-primary" : "text-on-surface-variant"
-                      }`}
-                    >
-                      {t.category}
-                    </span>
-                  </div>
-                ))
+                      <span
+                        className={`text-display-lg-mobile md:text-display-lg hover:text-primary transition-colors ${fontCls} ${
+                          t.accent ? "text-on-surface" : "text-on-surface-variant"
+                        }`}
+                      >
+                        {t.name}
+                      </span>
+                      <span
+                        className={`font-label text-label-sm uppercase ${
+                          t.accent ? "text-primary" : "text-on-surface-variant"
+                        }`}
+                      >
+                        {t.category}
+                      </span>
+                    </div>
+                  );
+                })
               )}
             </div>
           </div>
@@ -263,31 +280,43 @@ export default async function HomePage() {
           <div className="marquee-wrap border-b border-border py-gutter-lg overflow-hidden bg-surface-container-low">
             <div className="animate-marquee-right items-baseline gap-gutter-2xl">
               {[0, 1].map((dup) =>
-                techRow2.map((t, i) => (
-                  <div
-                    key={`r2-${dup}-${t.id}`}
-                    className="flex items-baseline gap-gutter-sm whitespace-nowrap"
-                  >
-                    <span
-                      className={`text-display-lg-mobile md:text-display-lg transition-colors ${
-                        i === 0
-                          ? "font-display text-primary"
-                          : t.accent
-                          ? "font-headline text-on-surface hover:text-primary"
-                          : "font-display text-on-surface-variant hover:text-primary"
-                      }`}
+                techRow2.map((t, i) => {
+                  const fontCls =
+                    t.fontType === "headline"
+                      ? "font-headline"
+                      : t.fontType === "display"
+                      ? "font-display"
+                      : i === 0
+                      ? "font-display"
+                      : t.accent
+                      ? "font-headline"
+                      : "font-display";
+                  return (
+                    <div
+                      key={`r2-${dup}-${t.id}`}
+                      className="flex items-baseline gap-gutter-sm whitespace-nowrap"
                     >
-                      {t.name}
-                    </span>
-                    <span
-                      className={`font-label text-label-sm uppercase ${
-                        t.accent && i > 0 ? "text-primary" : "text-on-surface-variant"
-                      }`}
-                    >
-                      {t.category}
-                    </span>
-                  </div>
-                ))
+                      <span
+                        className={`text-display-lg-mobile md:text-display-lg transition-colors ${fontCls} ${
+                          i === 0
+                            ? "text-primary"
+                            : t.accent
+                            ? "text-on-surface hover:text-primary"
+                            : "text-on-surface-variant hover:text-primary"
+                        }`}
+                      >
+                        {t.name}
+                      </span>
+                      <span
+                        className={`font-label text-label-sm uppercase ${
+                          t.accent && i > 0 ? "text-primary" : "text-on-surface-variant"
+                        }`}
+                      >
+                        {t.category}
+                      </span>
+                    </div>
+                  );
+                })
               )}
             </div>
           </div>
@@ -313,6 +342,13 @@ export default async function HomePage() {
             <div className="flex flex-col gap-gutter-2xl">
               {publishedProjects.map((project, idx) => {
                 const isReversed = idx % 2 === 1;
+                const rawUrl = (project.url || "").trim();
+                const projectHref = rawUrl
+                  ? /^(https?:\/\/|\/|#)/i.test(rawUrl)
+                    ? rawUrl
+                    : `https://${rawUrl}`
+                  : "#projects";
+                const opensExternal = Boolean(rawUrl && !projectHref.startsWith("#"));
                 return (
                   <article
                     key={project.id}
@@ -339,8 +375,10 @@ export default async function HomePage() {
                           {project.description}
                         </p>
                         <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
-                          <Link
-                            href="/start-project"
+                          <a
+                            href={projectHref}
+                            target={opensExternal ? "_blank" : undefined}
+                            rel={opensExternal ? "noopener noreferrer" : undefined}
                             className="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase text-on-surface group-hover:text-primary transition-colors"
                           >
                             <span>View Project</span>
@@ -350,7 +388,7 @@ export default async function HomePage() {
                             >
                               arrow_outward
                             </span>
-                          </Link>
+                          </a>
                           <span className="font-label text-label-sm text-secondary-typography uppercase">
                             {project.tech}
                           </span>
@@ -450,28 +488,27 @@ export default async function HomePage() {
                   <p className="font-label text-label-sm text-primary uppercase tracking-widest mt-gutter-xs">
                     {member.role}
                   </p>
-                  <div className="flex items-center gap-gutter-md mt-gutter-md pt-gutter-sm border-t border-border">
-                    {member.links.map((lnk) =>
-                      lnk.href.startsWith("http") ? (
+                  <div className="flex flex-wrap items-center gap-gutter-md mt-gutter-md pt-gutter-sm border-t border-border">
+                    {(member.links || []).map((lnk, lIdx) => {
+                      const rawHref = (lnk.href || "").trim();
+                      const safeHref =
+                        !rawHref ||
+                        /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(rawHref)
+                          ? rawHref || "#"
+                          : `https://${rawHref}`;
+                      const isExt = /^https?:\/\//i.test(safeHref);
+                      return (
                         <a
-                          key={lnk.label}
-                          href={lnk.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          key={`${lnk.label}-${lIdx}`}
+                          href={safeHref}
+                          target={isExt ? "_blank" : undefined}
+                          rel={isExt ? "noopener noreferrer" : undefined}
                           className="font-label text-label-sm text-on-surface-variant hover:text-primary uppercase"
                         >
                           {lnk.label}
                         </a>
-                      ) : (
-                        <a
-                          key={lnk.label}
-                          href={lnk.href}
-                          className="font-label text-label-sm text-on-surface-variant hover:text-primary uppercase"
-                        >
-                          {lnk.label}
-                        </a>
-                      )
-                    )}
+                      );
+                    })}
                   </div>
                 </article>
               ))}

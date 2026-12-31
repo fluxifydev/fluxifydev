@@ -1,50 +1,68 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { appendLog, updateCmsDb } from "@/lib/cms-store";
+import {
+  appendLog,
+  getRequestActorHeaders,
+  resolveAdminActor,
+  updateCmsDb,
+} from "@/lib/cms-store";
 
 type CollectionName =
   | "technologies"
   | "team"
   | "faqs"
   | "testimonials"
-  | "media"
-  | "admins";
+  | "media";
+
+function parseTeamLinks(raw: unknown): { label: string; href: string }[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((lnk) => ({
+      label: String((lnk as { label?: unknown })?.label || "").trim(),
+      href: String((lnk as { href?: unknown })?.href || "").trim(),
+    }))
+    .filter((lnk) => lnk.label.length > 0 && lnk.href.length > 0);
+}
 
 export async function POST(req: Request) {
   try {
+    const actorHeaders = await getRequestActorHeaders();
     const { collection, item } = (await req.json()) as {
       collection: CollectionName;
       item: Record<string, unknown>;
     };
 
     const { result } = await updateCmsDb((db) => {
+      const actor = resolveAdminActor(db, actorHeaders);
       const id = item.id ?? Date.now();
       if (collection === "technologies") {
+        const fontType = item.fontType === "headline" ? "headline" : "display";
         const entry = {
           id: Number(id),
           order: db.technologies.length + 1,
           name: String(item.name || "NEW TECH").toUpperCase(),
           category: String(item.category || "Tooling"),
-          icon: String(item.icon || "bolt"),
+          icon: String(item.icon || "code"),
+          fontType: fontType as "display" | "headline",
           row: (Number(item.row) === 2 ? 2 : 1) as 1 | 2,
           accent: Boolean(item.accent),
         };
         db.technologies.push(entry);
-        appendLog(db, "Abdul Latheef", "ADDED", `Tech: ${entry.name}`);
+        appendLog(db, actor, "ADDED", `Tech: ${entry.name}`);
         return entry;
       }
       if (collection === "team") {
+        const links = parseTeamLinks(item.links);
         const entry = {
           id: Number(id),
           name: String(item.name || "New Member"),
           role: String(item.role || "Specialist"),
           bio: String(item.bio || "Digital studio contributor."),
           photo: String(item.photo || "/images/team_nazal_rahman.png"),
-          social: String(item.social || "@fluxifydev"),
-          links: [{ label: "LinkedIn", href: "https://linkedin.com" }],
+          links,
         };
         db.team.push(entry);
-        appendLog(db, "Abdul Latheef", "ADDED", `Team: ${entry.name}`);
+        appendLog(db, actor, "ADDED", `Team: ${entry.name}`);
         return entry;
       }
       if (collection === "faqs") {
@@ -54,7 +72,7 @@ export async function POST(req: Request) {
           a: String(item.a || "Answer pending."),
         };
         db.faqs.push(entry);
-        appendLog(db, "Abdul Manaf", "ADDED", `FAQ: ${entry.q.slice(0, 32)}`);
+        appendLog(db, actor, "ADDED", `FAQ: ${entry.q.slice(0, 32)}`);
         return entry;
       }
       if (collection === "testimonials") {
@@ -66,7 +84,7 @@ export async function POST(req: Request) {
           published: item.published !== false,
         };
         db.testimonials.push(entry);
-        appendLog(db, "Abdul Manaf", "ADDED", `Testimonial: ${entry.client}`);
+        appendLog(db, actor, "ADDED", `Testimonial: ${entry.client}`);
         return entry;
       }
       if (collection === "media") {
@@ -78,21 +96,7 @@ export async function POST(req: Request) {
           size: String(item.size || "420 KB"),
         };
         db.media.unshift(entry);
-        appendLog(db, "Aslah Jinan", "UPLOADED", entry.name);
-        return entry;
-      }
-      if (collection === "admins") {
-        const entry = {
-          id: Number(id),
-          name: String(item.name || "New Admin"),
-          email: String(item.email || "admin@fluxifydev.com"),
-          role: String(item.role || "CONTENT EDITOR"),
-          permissions: String(item.permissions || "Projects, Content, Media"),
-          twoFactor: true,
-          lastActive: "Invited",
-        };
-        db.admins.push(entry);
-        appendLog(db, "Abdul Latheef", "INVITED", `Admin: ${entry.email}`);
+        appendLog(db, actor, "UPLOADED", entry.name);
         return entry;
       }
       return null;
@@ -112,6 +116,7 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
+    const actorHeaders = await getRequestActorHeaders();
     const { collection, id, item } = (await req.json()) as {
       collection: CollectionName;
       id: string | number;
@@ -123,36 +128,46 @@ export async function PATCH(req: Request) {
     }
 
     const { result } = await updateCmsDb((db) => {
+      const actor = resolveAdminActor(db, actorHeaders);
       if (collection === "technologies") {
         const idx = db.technologies.findIndex((t) => String(t.id) === String(id));
         if (idx === -1) return null;
         const curr = db.technologies[idx];
+        const nextFontType =
+          item.fontType !== undefined
+            ? item.fontType === "headline"
+              ? "headline"
+              : "display"
+            : curr.fontType || (curr.accent ? "display" : "headline");
         db.technologies[idx] = {
           ...curr,
           name: String(item.name ?? curr.name).toUpperCase(),
           category: String(item.category ?? curr.category),
-          icon: String(item.icon ?? curr.icon),
+          fontType: nextFontType,
           row: (item.row !== undefined ? (Number(item.row) === 2 ? 2 : 1) : curr.row) as
             | 1
             | 2,
           accent: item.accent !== undefined ? Boolean(item.accent) : curr.accent,
         };
-        appendLog(db, "Abdul Latheef", "UPDATED", `Tech: ${db.technologies[idx].name}`);
+        appendLog(db, actor, "UPDATED", `Tech: ${db.technologies[idx].name}`);
         return db.technologies[idx];
       }
       if (collection === "team") {
         const idx = db.team.findIndex((m) => String(m.id) === String(id));
         if (idx === -1) return null;
         const curr = db.team[idx];
+        const nextLinks =
+          item.links !== undefined ? parseTeamLinks(item.links) : curr.links || [];
         db.team[idx] = {
           ...curr,
           name: String(item.name ?? curr.name),
           role: String(item.role ?? curr.role),
           bio: String(item.bio ?? curr.bio),
           photo: String(item.photo ?? curr.photo),
-          social: String(item.social ?? curr.social),
+          links: nextLinks,
         };
-        appendLog(db, "Abdul Latheef", "UPDATED", `Team: ${db.team[idx].name}`);
+        delete db.team[idx].social;
+        appendLog(db, actor, "UPDATED", `Team: ${db.team[idx].name}`);
         return db.team[idx];
       }
       if (collection === "faqs") {
@@ -164,7 +179,7 @@ export async function PATCH(req: Request) {
           q: String(item.q ?? curr.q),
           a: String(item.a ?? curr.a),
         };
-        appendLog(db, "Abdul Manaf", "UPDATED", `FAQ: ${db.faqs[idx].q.slice(0, 32)}`);
+        appendLog(db, actor, "UPDATED", `FAQ: ${db.faqs[idx].q.slice(0, 32)}`);
         return db.faqs[idx];
       }
       if (collection === "testimonials") {
@@ -178,22 +193,8 @@ export async function PATCH(req: Request) {
           quote: String(item.quote ?? curr.quote),
           published: item.published !== undefined ? Boolean(item.published) : curr.published,
         };
-        appendLog(db, "Abdul Manaf", "UPDATED", `Testimonial: ${db.testimonials[idx].client}`);
+        appendLog(db, actor, "UPDATED", `Testimonial: ${db.testimonials[idx].client}`);
         return db.testimonials[idx];
-      }
-      if (collection === "admins") {
-        const idx = db.admins.findIndex((a) => String(a.id) === String(id));
-        if (idx === -1) return null;
-        const curr = db.admins[idx];
-        db.admins[idx] = {
-          ...curr,
-          name: String(item.name ?? curr.name),
-          email: String(item.email ?? curr.email),
-          role: String(item.role ?? curr.role).toUpperCase(),
-          permissions: String(item.permissions ?? curr.permissions),
-        };
-        appendLog(db, "Abdul Latheef", "UPDATED", `Admin: ${db.admins[idx].email}`);
-        return db.admins[idx];
       }
       return null;
     });
@@ -219,7 +220,9 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: "Missing collection or id" }, { status: 400 });
   }
 
+  const actorHeaders = await getRequestActorHeaders();
   await updateCmsDb((db) => {
+    const actor = resolveAdminActor(db, actorHeaders);
     if (collection === "technologies") {
       db.technologies = db.technologies.filter((t) => String(t.id) !== id);
     } else if (collection === "team") {
@@ -230,10 +233,8 @@ export async function DELETE(req: Request) {
       db.testimonials = db.testimonials.filter((t) => String(t.id) !== id);
     } else if (collection === "media") {
       db.media = db.media.filter((m) => String(m.id) !== id);
-    } else if (collection === "admins") {
-      db.admins = db.admins.filter((a) => String(a.id) !== id);
     }
-    appendLog(db, "Abdul Latheef", "DELETED", `${collection} #${id}`);
+    appendLog(db, actor, "DELETED", `${collection} #${id}`);
   });
 
   revalidatePath("/");

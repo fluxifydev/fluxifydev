@@ -1,6 +1,12 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { appendLog, formatShortDate, updateCmsDb } from "@/lib/cms-store";
+import {
+  appendLog,
+  formatShortDate,
+  getRequestActorHeaders,
+  resolveAdminActor,
+  updateCmsDb,
+} from "@/lib/cms-store";
 import type { CmsService } from "@/lib/cms-types";
 
 function slugify(str: string): string {
@@ -14,9 +20,11 @@ function slugify(str: string): string {
 
 export async function POST(req: Request) {
   try {
+    const actorHeaders = await getRequestActorHeaders();
     const body = (await req.json()) as Partial<CmsService> & { duplicateFromId?: string };
 
     const outcome = await updateCmsDb((db) => {
+      const actor = resolveAdminActor(db, actorHeaders);
       if (body.duplicateFromId) {
         const src = db.services.find((s) => s.id === body.duplicateFromId);
         if (!src) return { error: "Source service not found", status: 404 as const };
@@ -32,7 +40,7 @@ export async function POST(req: Request) {
           updatedAt: formatShortDate(),
         };
         db.services.push(copy);
-        appendLog(db, "Abdul Latheef", "DUPLICATED", `Service: ${copy.name}`);
+        appendLog(db, actor, "DUPLICATED", `Service: ${copy.name}`);
         return { service: copy, status: 201 as const };
       }
 
@@ -92,10 +100,10 @@ export async function POST(req: Request) {
       const existingIdx = db.services.findIndex((s) => s.id === nextService.id);
       if (existingIdx !== -1) {
         db.services[existingIdx] = nextService;
-        appendLog(db, "Abdul Latheef", "UPDATED", `Service: ${nextService.name}`);
+        appendLog(db, actor, "UPDATED", `Service: ${nextService.name}`);
       } else {
         db.services.push(nextService);
-        appendLog(db, "Abdul Latheef", "CREATED", `Service: ${nextService.name}`);
+        appendLog(db, actor, "CREATED", `Service: ${nextService.name}`);
       }
 
       return { service: nextService, status: 200 as const };
