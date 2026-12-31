@@ -1,0 +1,93 @@
+import type { Config } from "tailwindcss";
+import forms from "@tailwindcss/forms";
+
+const config: Config = {
+  darkMode: "class",
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        background: "#090909",
+        surface: "#090909",
+        "surface-container-low": "#121212",
+        "surface-container": "#181818",
+        "surface-container-high": "#222222",
+        "on-surface": "#F5F5F0",
+        "on-surface-variant": "#90918D",
+        "primary-typography": "#F5F5F0",
+        "secondary-typography": "#777777",
+        "electric-lime": "#C6FF00",
+        primary: "#C6FF00",
+        "on-primary": "#090909",
+        "primary-container": "#273500",
+        "on-primary-container": "#D9FF78",
+        border: "#303030",
+        outline: "#303030",
+        "outline-variant": "#222222",
+        error: "#FF5449",
+        "on-error": "#090909",
+      },
+      borderRadius: {
+        none: "0px",
+        xs: "2px",
+        DEFAULT: "2px",
+        sm: "4px",
+        full: "9999px",
+      },
+      spacing: {
+        "gutter-xs": "4px",
+        "gutter-sm": "8px",
+        "gutter-md": "16px",
+        "gutter-lg": "24px",
+        "gutter-xl": "32px",
+        "gutter-2xl": "48px",
+        section: "96px",
+        "page-margin": "32px",
+      },
+      fontFamily: {
+        display: ['"Archivo Black"', "sans-serif"],
+        numeral: ['"Bebas Neue"', "sans-serif"],
+        headline: ['"Space Grotesk"', "sans-serif"],
+        subhead: ['"Sora"', "sans-serif"],
+        body: ['"Inter"', "sans-serif"],
+        label: ['"Inter"', "sans-serif"],
+      },
+      fontSize: {
+        "display-xl": ["96px", { lineHeight: "0.92", letterSpacing: "-3px", fontWeight: "400" }],
+        "display-xl-mobile": ["32px", { lineHeight: "1.0", letterSpacing: "-1px", fontWeight: "400" }],
+        "display-lg": ["64px", { lineHeight: "0.95", letterSpacing: "-2px", fontWeight: "400" }],
+        "display-lg-mobile": ["30px", { lineHeight: "1.05", letterSpacing: "-0.75px", fontWeight: "400" }],
+        "numeral-xl": ["72px", { lineHeight: "0.9", letterSpacing: "1px", fontWeight: "400" }],
+        "numeral-xl-mobile": ["32px", { lineHeight: "1.0", letterSpacing: "0.5px", fontWeight: "400" }],
+        "headline-lg": ["44px", { lineHeight: "1.05", letterSpacing: "-1.2px", fontWeight: "700" }],
+        "headline-lg-mobile": ["28px", { lineHeight: "1.15", letterSpacing: "-0.5px", fontWeight: "700" }],
+        "headline-md": ["32px", { lineHeight: "1.15", letterSpacing: "-0.6px", fontWeight: "700" }],
+        "subhead-lg": ["22px", { lineHeight: "1.3", letterSpacing: "-0.3px", fontWeight: "600" }],
+        "subhead-md": ["18px", { lineHeight: "1.4", letterSpacing: "-0.2px", fontWeight: "500" }],
+        "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "1.6", letterSpacing: "0px", fontWeight: "400" }],
+        "label-lg": ["14px", { lineHeight: "1.2", letterSpacing: "0.8px", fontWeight: "600" }],
+        "label-sm": ["12px", { lineHeight: "1.2", letterSpacing: "1.4px", fontWeight: "600" }],
+      },
+      transitionDuration: {
+        "state-change": "180ms",
+        "text-reveal": "650ms",
+        "row-shift": "280ms",
+        "accordion-expand": "300ms",
+      },
+      transitionTimingFunction: {
+        "state-change": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "text-reveal": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "row-shift": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "accordion-expand": "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+    },
+  },
+  plugins: [forms],
+};
+
+export default config;
