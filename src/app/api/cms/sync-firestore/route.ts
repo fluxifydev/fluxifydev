@@ -1,6 +1,11 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { readCmsDb, readLocalCmsDb, writeLocalCmsDb } from "@/lib/cms-store";
+import {
+  formatTimestampIST,
+  readCmsDb,
+  readLocalCmsDb,
+  writeLocalCmsDb,
+} from "@/lib/cms-store";
 import type { WebsiteContent } from "@/lib/cms-types";
 import { fsGetDoc, fsSetDoc, syncWholeDbToFirestore } from "@/lib/firestore-rest";
 
@@ -102,6 +107,24 @@ export async function POST(req: Request) {
           "team",
           String(m.id),
           { ...m } as unknown as Record<string, unknown>,
+          idToken
+        )
+      );
+    }
+  }
+
+  for (const l of freshDb.logs) {
+    if (!String(l.time || "").endsWith("IST")) {
+      const converted =
+        l.id > 1_000_000_000_000
+          ? formatTimestampIST(new Date(l.id))
+          : `${l.time} IST`;
+      l.time = converted;
+      schemaUpdates.push(
+        fsSetDoc(
+          "logs",
+          String(l.id),
+          { ...l } as unknown as Record<string, unknown>,
           idToken
         )
       );

@@ -19,6 +19,7 @@ export async function POST(req: Request) {
 
     const { result } = await updateCmsDb((db) => {
       const nowStr = new Date().toLocaleTimeString("en-US", {
+        timeZone: "Asia/Kolkata",
         hour: "2-digit",
         minute: "2-digit",
       });
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
         company: String(body.company || "Direct Enquiry").trim(),
         email,
         phone: String(body.phone || "N/A").trim(),
-        date: `Today, ${nowStr}`,
+        date: `Today, ${nowStr} IST`,
         status: "New",
         source: body.source || "contact",
         body: messageBody,

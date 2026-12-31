@@ -3327,22 +3327,59 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                       className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
                     />
                   </label>
-                  <label className="flex flex-col gap-gutter-xs">
-                    <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                      Business Hours (Mon–Fri)
-                    </span>
-                    <input
-                      type="text"
-                      value={settingsDraft.businessHoursWeekday}
-                      onChange={(e) =>
-                        setSettingsDraft({
-                          ...settingsDraft,
-                          businessHoursWeekday: e.target.value,
-                        })
-                      }
-                      className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                    />
-                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                    <label className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                        Business Hours (Mon–Fri)
+                      </span>
+                      <input
+                        type="text"
+                        value={settingsDraft.businessHoursWeekday}
+                        onChange={(e) =>
+                          setSettingsDraft({
+                            ...settingsDraft,
+                            businessHoursWeekday: e.target.value,
+                          })
+                        }
+                        placeholder="9:00 AM – 6:00 PM"
+                        className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                        Business Hours (Saturday)
+                      </span>
+                      <input
+                        type="text"
+                        value={settingsDraft.businessHoursSaturday}
+                        onChange={(e) =>
+                          setSettingsDraft({
+                            ...settingsDraft,
+                            businessHoursSaturday: e.target.value,
+                          })
+                        }
+                        placeholder="10:00 AM – 4:00 PM"
+                        className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-gutter-xs">
+                      <span className="font-label text-label-sm text-on-surface-variant uppercase">
+                        Business Hours (Sunday)
+                      </span>
+                      <input
+                        type="text"
+                        value={settingsDraft.businessHoursSunday}
+                        onChange={(e) =>
+                          setSettingsDraft({
+                            ...settingsDraft,
+                            businessHoursSunday: e.target.value,
+                          })
+                        }
+                        placeholder="Closed"
+                        className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
+                      />
+                    </label>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                     <label className="flex flex-col gap-gutter-xs">
                       <span className="font-label text-label-sm text-on-surface-variant uppercase">
@@ -3547,7 +3584,7 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                   <thead>
                     <tr className="border-b border-border bg-surface-container-low">
                       <th className="p-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
-                        Timestamp
+                        Timestamp (IST)
                       </th>
                       <th className="p-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
                         Admin

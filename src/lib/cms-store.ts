@@ -178,18 +178,29 @@ export async function updateCmsDb<T>(
   return op;
 }
 
+export function formatTimestampIST(date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+
+  const lookup = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const hh = lookup.hour === "24" ? "00" : lookup.hour;
+  return `${lookup.year}-${lookup.month}-${lookup.day} ${hh}:${lookup.minute} IST`;
+}
+
 export function formatNowTimestamp(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  return `${y}-${m}-${d} ${hh}:${mm}`;
+  return formatTimestampIST(new Date());
 }
 
 export function formatShortDate(): string {
   return new Date().toLocaleDateString("en-US", {
+    timeZone: "Asia/Kolkata",
     month: "short",
     day: "2-digit",
     year: "numeric",

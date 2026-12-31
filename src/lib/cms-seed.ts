@@ -453,9 +453,9 @@ export const CMS_SEED: CmsDatabase = {
     },
   ],
   logs: [
-    { id: 1, time: "2026-12-30 10:56", admin: "Abdul Latheef", action: "PUBLISHED", entity: "Hero Section Copy", ip: "103.42.88.14" },
-    { id: 2, time: "2026-12-30 09:12", admin: "Aslah Jinan", action: "UPDATED", entity: "Project: Core Comet", ip: "103.42.88.19" },
-    { id: 3, time: "2026-12-29 14:15", admin: "Nazal Rahman", action: "UPLOADED", entity: "project_kerala_solar.png", ip: "103.42.88.08" },
+    { id: 1, time: "2026-12-30 10:56 IST", admin: "Abdul Latheef", action: "PUBLISHED", entity: "Hero Section Copy", ip: "103.42.88.14" },
+    { id: 2, time: "2026-12-30 09:12 IST", admin: "Aslah Jinan", action: "UPDATED", entity: "Project: Core Comet", ip: "103.42.88.19" },
+    { id: 3, time: "2026-12-29 14:15 IST", admin: "Nazal Rahman", action: "UPLOADED", entity: "project_kerala_solar.png", ip: "103.42.88.08" },
   ],
   content: {
     heroEyebrow: "CREATIVE DIGITAL AGENCY — KERALA, INDIA.",
