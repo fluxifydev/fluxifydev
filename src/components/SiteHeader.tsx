@@ -71,10 +71,17 @@ export default function SiteHeader({
         <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
           <Link
             href="/"
-            className="font-display text-subhead-lg text-on-surface tracking-tight uppercase hover:text-primary transition-colors duration-state-change"
+            className="inline-flex items-center gap-gutter-sm font-display text-subhead-lg text-on-surface tracking-tight uppercase hover:text-primary transition-colors duration-state-change"
           >
-            {wordStart}
-            <span className="text-primary">{wordEnd}</span>
+            <img
+              src="/images/fluxifydev-logo.jpg"
+              alt={`${wordmark} logo`}
+              className="w-8 h-8 rounded-lg object-cover shrink-0"
+            />
+            <span>
+              {wordStart}
+              <span className="text-primary">{wordEnd}</span>
+            </span>
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-gutter-xl">
@@ -195,9 +202,16 @@ export default function SiteHeader({
           aria-label="Mobile Navigation"
         >
           <div className="flex items-center justify-between border-b border-border pb-gutter-md">
-            <span className="font-display text-subhead-lg uppercase">
-              {wordStart}
-              <span className="text-primary">{wordEnd}</span>
+            <span className="inline-flex items-center gap-gutter-sm font-display text-subhead-lg uppercase">
+              <img
+                src="/images/fluxifydev-logo.jpg"
+                alt={`${wordmark} logo`}
+                className="w-8 h-8 rounded-lg object-cover shrink-0"
+              />
+              <span>
+                {wordStart}
+                <span className="text-primary">{wordEnd}</span>
+              </span>
             </span>
             <button
               type="button"
