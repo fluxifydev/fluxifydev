@@ -26,6 +26,7 @@ import type {
 } from "@/lib/cms-types";
 import ServiceFormModal from "./ServiceFormModal";
 import ServicePageEditorModal from "./ServicePageEditorModal";
+import ImagePickerField from "./ImagePickerField";
 
 type AdminView =
   | "overview"
@@ -396,6 +397,9 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
     "project" | "team" | "general"
   >("project");
   const [mediaUploading, setMediaUploading] = useState(false);
+  const [cloudinaryStatus, setCloudinaryStatus] = useState<
+    "checking" | "connected" | "unconfigured"
+  >("checking");
 
   // Logs search
   const [logsSearch, setLogsSearch] = useState("");
@@ -878,14 +882,30 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
     }
   }
 
+  useEffect(() => {
+    if (!firebaseUser) return;
+    adminFetch("/api/cms/media", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        setCloudinaryStatus(data?.connected ? "connected" : "unconfigured");
+      })
+      .catch(() => setCloudinaryStatus("unconfigured"));
+  }, [firebaseUser]);
+
   async function handleSyncCloudinary() {
     setSyncing(true);
     try {
       const res = await adminFetch("/api/cms/media?sync=1", { cache: "no-store" });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Sync failed");
+      if (!res.ok) {
+        setCloudinaryStatus("unconfigured");
+        throw new Error(data.error || "Sync failed");
+      }
+      setCloudinaryStatus("connected");
       await refreshDb();
-      showToast(`Synced Cloudinary (${data.cloudName || "connected"})`);
+      showToast(
+        `Synced Cloudinary (${data.cloudName || "connected"}: ${data.cloudCount ?? 0} live)`
+      );
     } catch (err) {
       showToast(
         err instanceof Error ? err.message : "Cloudinary sync failed",
@@ -2991,8 +3011,16 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                     <span className="font-label text-label-sm text-primary uppercase tracking-widest">
                       ASSET MANAGER
                     </span>
-                    <span className="px-gutter-xs py-0.5 bg-primary-container text-on-primary-container font-label text-label-sm uppercase">
-                      CLOUDINARY CONNECTED
+                    <span
+                      className={`px-gutter-xs py-0.5 font-label text-label-sm uppercase ${
+                        cloudinaryStatus === "unconfigured"
+                          ? "bg-surface-container text-error border border-error"
+                          : "bg-primary-container text-on-primary-container"
+                      }`}
+                    >
+                      {cloudinaryStatus === "unconfigured"
+                        ? "CLOUDINARY ENV MISSING"
+                        : "CLOUDINARY CONNECTED"}
                     </span>
                   </div>
                   <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase mt-gutter-xs">
@@ -3774,22 +3802,18 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
                     className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
                   />
                 </label>
-                <label className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                    Thumbnail Image
-                  </span>
-                  <select
+                <div className="sm:col-span-2">
+                  <ImagePickerField
+                    label="Thumbnail Image"
                     value={projThumb}
-                    onChange={(e) => setProjThumb(e.target.value)}
-                    className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                  >
-                    {db.media.map((m) => (
-                      <option key={m.id} value={m.path}>
-                        {m.name} {m.source === "cloudinary" ? "(Cloudinary)" : ""}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    onChange={setProjThumb}
+                    mediaItems={db.media}
+                    uploadType="project"
+                    onMediaChanged={refreshDb}
+                    onNotify={showToast}
+                    compact
+                  />
+                </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label className="flex flex-col gap-gutter-xs">
@@ -3978,22 +4002,16 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
 
               {quickModal === "team" && (
                 <div className="flex flex-col gap-gutter-md">
-                  <label className="flex flex-col gap-gutter-xs">
-                    <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                      Portrait Photo
-                    </span>
-                    <select
-                      value={qField4}
-                      onChange={(e) => setQField4(e.target.value)}
-                      className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                    >
-                      {db.media.map((m) => (
-                        <option key={m.id} value={m.path}>
-                          {m.name} {m.source === "cloudinary" ? "(Cloudinary)" : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <ImagePickerField
+                    label="Portrait Photo"
+                    value={qField4}
+                    onChange={setQField4}
+                    mediaItems={db.media}
+                    uploadType="team"
+                    onMediaChanged={refreshDb}
+                    onNotify={showToast}
+                    compact
+                  />
 
                   <div className="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
                     <div className="flex items-center justify-between">
@@ -4217,6 +4235,7 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
         service={serviceFormState.service}
         allServices={db.services}
         mediaItems={db.media}
+        onMediaChanged={refreshDb}
         onClose={() => setServiceFormState({ open: false, service: null })}
         onNotify={showToast}
         onSaved={async (saved, openPreviewAfter) => {
@@ -4238,6 +4257,8 @@ export default function AdminDashboardClient({ initialDb }: { initialDb: CmsData
       <ServicePageEditorModal
         open={speState.open}
         service={speState.service}
+        mediaItems={db.media}
+        onMediaChanged={refreshDb}
         onClose={() => setSpeState({ open: false, service: null })}
         onNotify={showToast}
         onSaved={async (updated, openPreviewAfter) => {

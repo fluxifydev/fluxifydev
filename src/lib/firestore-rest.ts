@@ -267,6 +267,14 @@ function sortCmsCollections(partial: Partial<CmsDatabase>): Partial<CmsDatabase>
   if (partial.admins) {
     partial.admins.sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
   }
+  if (partial.media) {
+    partial.media.sort((a, b) => {
+      const aCloud = a.source === "cloudinary" ? 0 : 1;
+      const bCloud = b.source === "cloudinary" ? 0 : 1;
+      if (aCloud !== bCloud) return aCloud - bCloud;
+      return String(b.id).localeCompare(String(a.id));
+    });
+  }
   return partial;
 }
 

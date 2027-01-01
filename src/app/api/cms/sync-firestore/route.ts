@@ -1,13 +1,18 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import {
+  formatBytes,
+  getCloudinaryConfig,
+  listCloudinaryResources,
+} from "@/lib/cloudinary";
+import {
   formatTimestampIST,
   readCmsDb,
   readLocalCmsDb,
   writeLocalCmsDb,
 } from "@/lib/cms-store";
-import type { WebsiteContent } from "@/lib/cms-types";
-import { fsGetDoc, fsSetDoc, syncWholeDbToFirestore } from "@/lib/firestore-rest";
+import type { CmsMediaItem, WebsiteContent } from "@/lib/cms-types";
+import { fsDeleteDoc, fsGetDoc, fsSetDoc, syncWholeDbToFirestore } from "@/lib/firestore-rest";
 
 export const dynamic = "force-dynamic";
 
@@ -133,6 +138,60 @@ export async function POST(req: Request) {
 
   if (schemaUpdates.length > 0) {
     await Promise.all(schemaUpdates);
+  }
+
+  // Reconcile Cloudinary resources with Firestore media collection if Cloudinary env is configured
+  const cfg = getCloudinaryConfig();
+  if (cfg) {
+    try {
+      const resources = await listCloudinaryResources(200);
+      const liveIds = new Set<string>();
+      const localItems = freshDb.media.filter((m) => m.source !== "cloudinary");
+      const prevMap = new Map(freshDb.media.map((m) => [m.publicId || m.path, m]));
+      const reconciledCloud: CmsMediaItem[] = resources.map((r) => {
+        const prev = prevMap.get(r.public_id) || prevMap.get(r.secure_url);
+        const id =
+          prev?.id || `cld-${r.public_id.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+        liveIds.add(id);
+        const lower = r.public_id.toLowerCase();
+        const type: CmsMediaItem["type"] =
+          prev?.type ||
+          (lower.includes("team")
+            ? "team"
+            : lower.includes("project")
+            ? "project"
+            : "general");
+        const baseName = r.public_id.split("/").pop() || r.public_id;
+        return {
+          id,
+          name: prev?.name || `${baseName}.${r.format || "png"}`,
+          type,
+          path: r.secure_url,
+          size: formatBytes(r.bytes),
+          publicId: r.public_id,
+          source: "cloudinary",
+        };
+      });
+
+      const deletedFromCloud = freshDb.media.filter(
+        (m) => m.source === "cloudinary" && !liveIds.has(m.id)
+      );
+      const addedToCloud = reconciledCloud.filter(
+        (c) => !freshDb.media.some((m) => m.id === c.id && m.path === c.path)
+      );
+
+      if (deletedFromCloud.length > 0 || addedToCloud.length > 0) {
+        await Promise.all([
+          ...deletedFromCloud.map((d) => fsDeleteDoc("media", d.id, idToken)),
+          ...addedToCloud.map((a) =>
+            fsSetDoc("media", a.id, a as unknown as Record<string, unknown>, idToken)
+          ),
+        ]);
+        freshDb.media = [...reconciledCloud, ...localItems];
+      }
+    } catch {
+      // Non-fatal if Cloudinary API temporarily unavailable
+    }
   }
 
   await writeLocalCmsDb(freshDb);

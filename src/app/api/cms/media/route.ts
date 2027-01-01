@@ -24,50 +24,94 @@ export async function GET(req: Request) {
   const sync = searchParams.get("sync") === "1";
   const cfg = getCloudinaryConfig();
 
-  if (sync && cfg) {
-    try {
-      const resources = await listCloudinaryResources(50);
-      const { db } = await updateCmsDb((curr) => {
-        const existingUrls = new Set(curr.media.map((m) => m.path));
-        const existingIds = new Set(curr.media.map((m) => m.publicId).filter(Boolean));
-        let added = 0;
+  if (sync) {
+    if (!cfg) {
+      return NextResponse.json(
+        {
+          connected: false,
+          cloudName: null,
+          error:
+            "Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are not configured.",
+        },
+        { status: 400 }
+      );
+    }
 
-        for (const r of resources) {
-          if (existingIds.has(r.public_id) || existingUrls.has(r.secure_url)) continue;
+    try {
+      const resources = await listCloudinaryResources(200);
+      const { db, result } = await updateCmsDb((curr) => {
+        const previousByUrl = new Map<string, CmsMediaItem>();
+        const previousByPublicId = new Map<string, CmsMediaItem>();
+        for (const item of curr.media) {
+          previousByUrl.set(item.path, item);
+          if (item.publicId) previousByPublicId.set(item.publicId, item);
+        }
+
+        const localItems = curr.media.filter((m) => m.source !== "cloudinary");
+        const syncedCloudItems: CmsMediaItem[] = resources.map((r) => {
+          const prev =
+            previousByPublicId.get(r.public_id) ||
+            previousByUrl.get(r.secure_url);
           const lower = r.public_id.toLowerCase();
-          const inferredType: CmsMediaItem["type"] = lower.includes("team")
-            ? "team"
-            : lower.includes("project")
-            ? "project"
-            : "general";
+          const inferredType: CmsMediaItem["type"] =
+            prev?.type ||
+            (lower.includes("team")
+              ? "team"
+              : lower.includes("project")
+              ? "project"
+              : "general");
           const baseName = r.public_id.split("/").pop() || r.public_id;
-          curr.media.unshift({
-            id: `cld-${r.public_id.replace(/[^a-zA-Z0-9_-]/g, "_")}`,
-            name: `${baseName}.${r.format || "png"}`,
+          return {
+            id:
+              prev?.id ||
+              `cld-${r.public_id.replace(/[^a-zA-Z0-9_-]/g, "_")}`,
+            name: prev?.name || `${baseName}.${r.format || "png"}`,
             type: inferredType,
             path: r.secure_url,
             size: formatBytes(r.bytes),
             publicId: r.public_id,
             source: "cloudinary",
-          });
-          added++;
-        }
+          };
+        });
 
-        if (added > 0) {
+        const addedCount = syncedCloudItems.filter(
+          (item) =>
+            !previousByPublicId.has(item.publicId || "") &&
+            !previousByUrl.has(item.path)
+        ).length;
+        const removedCount = curr.media.filter(
+          (m) =>
+            m.source === "cloudinary" &&
+            !syncedCloudItems.some(
+              (live) =>
+                live.publicId === m.publicId || live.path === m.path
+            )
+        ).length;
+
+        curr.media = [...syncedCloudItems, ...localItems];
+
+        if (addedCount > 0 || removedCount > 0) {
           appendLog(
             curr,
             resolveAdminActor(curr, actorHeaders),
             "SYNCED",
-            `${added} Cloudinary asset(s)`
+            `Cloudinary (${syncedCloudItems.length} live, +${addedCount}/-${removedCount})`
           );
         }
-        return added;
+
+        return {
+          cloudCount: syncedCloudItems.length,
+          addedCount,
+          removedCount,
+        };
       });
 
+      revalidatePath("/admin");
       return NextResponse.json({
         connected: true,
         cloudName: cfg.cloudName,
         media: db.media,
+        ...result,
       });
     } catch (err) {
       return NextResponse.json(

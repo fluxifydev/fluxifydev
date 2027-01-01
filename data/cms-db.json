@@ -1,33 +1,28 @@
 {
   "services": [
     {
-      "slug": "web-design",
+      "category": "Design & Identity",
+      "introductionHeading": "DESIGN THAT COMMANDS ATTENTION.",
+      "heroCtaText": "START A PROJECT",
+      "contentSections": [],
       "relatedServices": [
         "frontend-development",
         "responsive-design",
         "seo"
       ],
-      "introductionImage": "/images/project_coffee_house.png",
-      "isFeatured": true,
-      "introductionDescription": "We combine bold editorial typography, clear visual hierarchy, and conversion-focused layouts to turn your website into your strongest sales asset.",
-      "displayOrder": 1,
-      "heroDescription": "We create beautiful, modern and professional websites that reflect your business identity and make a strong first impression.",
-      "introductionHeading": "DESIGN THAT COMMANDS ATTENTION.",
-      "isPublished": true,
-      "id": "svc-1",
-      "category": "Design & Identity",
+      "status": "Published",
       "updatedAt": "Dec 31, 2026",
+      "isFeatured": true,
+      "shortDescription": "We create beautiful, modern and professional websites that reflect your business identity and make a strong first impression.",
+      "serviceNumber": "01",
       "seoTitle": "Web Design Services | FLUXIFYDEV",
       "heroImage": "/images/project_marketplace_choice.png",
-      "shortDescription": "We create beautiful, modern and professional websites that reflect your business identity and make a strong first impression.",
-      "contentSections": [],
-      "name": "Web Design",
-      "serviceNumber": "01",
-      "heroCtaText": "START A PROJECT",
+      "heroCtaDestination": "/start-project",
+      "heroHeadline": "YOUR WEBSITE. YOUR IDENTITY. OUR DESIGN.",
       "features": [
         {
-          "title": "Custom Website Design",
-          "description": "Tailored visual systems crafted from scratch around your brand voice and target audience."
+          "description": "Tailored visual systems crafted from scratch around your brand voice and target audience.",
+          "title": "Custom Website Design"
         },
         {
           "description": "Intuitive user flows and high-contrast interfaces that make navigation effortless.",
@@ -46,81 +41,97 @@
           "title": "Conversion-focused design"
         }
       ],
-      "heroCtaDestination": "/start-project",
-      "heroHeadline": "YOUR WEBSITE. YOUR IDENTITY. OUR DESIGN.",
+      "heroDescription": "We create beautiful, modern and professional websites that reflect your business identity and make a strong first impression.",
+      "icon": "palette",
+      "id": "svc-1",
+      "isPublished": true,
+      "name": "Web Design",
+      "introductionDescription": "We combine bold editorial typography, clear visual hierarchy, and conversion-focused layouts to turn your website into your strongest sales asset.",
       "metaDescription": "Custom modern website design by FLUXIFYDEV.",
-      "status": "Published",
-      "icon": "palette"
+      "displayOrder": 1,
+      "slug": "web-design",
+      "introductionImage": "/images/project_coffee_house.png"
     },
     {
-      "heroImage": "/images/project_core_comet.png",
-      "displayOrder": 2,
-      "status": "Published",
-      "introductionImage": "/images/project_cine_boopae.png",
-      "metaDescription": "Fast, interactive frontend engineering by FLUXIFYDEV.",
-      "slug": "frontend-development",
-      "introductionDescription": "Clean semantic code, smooth kinetic interactions, and modern component architectures ensure your site loads fast and feels effortless.",
-      "category": "Engineering",
-      "seoTitle": "Frontend Development | FLUXIFYDEV",
-      "isPublished": true,
-      "contentSections": [],
-      "name": "Frontend Development",
       "shortDescription": "We transform creative designs into fast, interactive and functional websites using modern frontend technologies.",
-      "heroCtaDestination": "/start-project",
-      "serviceNumber": "02",
+      "heroCtaText": "START A PROJECT",
+      "heroHeadline": "TURN GREAT DESIGNS INTO REAL EXPERIENCES.",
       "relatedServices": [
         "web-design",
         "responsive-design",
         "seo"
       ],
+      "introductionDescription": "Clean semantic code, smooth kinetic interactions, and modern component architectures ensure your site loads fast and feels effortless.",
+      "contentSections": [],
+      "status": "Published",
+      "isFeatured": true,
+      "category": "Engineering",
+      "slug": "frontend-development",
+      "metaDescription": "Fast, interactive frontend engineering by FLUXIFYDEV.",
+      "id": "svc-2",
+      "heroCtaDestination": "/start-project",
+      "serviceNumber": "02",
+      "introductionImage": "/images/project_cine_boopae.png",
+      "seoTitle": "Frontend Development | FLUXIFYDEV",
+      "heroImage": "/images/project_core_comet.png",
       "features": [
         {
-          "description": "Built with React, Next.js, TypeScript, and modern CSS for long-term maintainability.",
-          "title": "Modern Frontend Development"
+          "title": "Modern Frontend Development",
+          "description": "Built with React, Next.js, TypeScript, and modern CSS for long-term maintainability."
         },
         {
-          "description": "Purposeful micro-interactions and kinetic transitions that elevate user engagement.",
-          "title": "Interactive Components"
+          "title": "Interactive Components",
+          "description": "Purposeful micro-interactions and kinetic transitions that elevate user engagement."
         },
         {
           "title": "Clean Code",
           "description": "Semantic, modular, and readable markup engineered to scale as your business grows."
         },
         {
-          "description": "Lean bundles, optimized assets, and Core Web Vitals tuning for instant page loads.",
-          "title": "Performance Optimization"
+          "title": "Performance Optimization",
+          "description": "Lean bundles, optimized assets, and Core Web Vitals tuning for instant page loads."
         },
         {
-          "title": "Cross-browser Compatibility",
-          "description": "Consistent rendering and behavior across Chrome, Safari, Firefox, and Edge."
+          "description": "Consistent rendering and behavior across Chrome, Safari, Firefox, and Edge.",
+          "title": "Cross-browser Compatibility"
         }
       ],
-      "isFeatured": true,
       "icon": "code",
-      "heroCtaText": "START A PROJECT",
-      "updatedAt": "Dec 30, 2026",
-      "heroDescription": "We transform creative designs into fast, interactive and functional websites using modern frontend technologies.",
       "introductionHeading": "ENGINEERED FOR SPEED & PRECISION.",
-      "heroHeadline": "TURN GREAT DESIGNS INTO REAL EXPERIENCES.",
-      "id": "svc-2"
+      "isPublished": true,
+      "displayOrder": 2,
+      "updatedAt": "Dec 30, 2026",
+      "name": "Frontend Development",
+      "heroDescription": "We transform creative designs into fast, interactive and functional websites using modern frontend technologies."
     },
     {
+      "introductionDescription": "From compact smartphones to ultra-wide desktop monitors, every layout adapts cleanly without sacrificing typography or usability.",
+      "shortDescription": "We build responsive websites that deliver a smooth and consistent experience across desktops, tablets and mobile devices.",
+      "status": "Published",
+      "name": "Responsive Design",
+      "serviceNumber": "03",
+      "introductionHeading": "FLUID ACROSS EVERY VIEWPORT.",
+      "heroHeadline": "ONE WEBSITE. EVERY SCREEN. PERFECT EXPERIENCE.",
+      "heroDescription": "We build responsive websites that deliver a smooth and consistent experience across desktops, tablets and mobile devices.",
+      "icon": "devices",
+      "heroCtaDestination": "/start-project",
+      "updatedAt": "Dec 30, 2026",
       "introductionImage": "/images/project_marketplace_choice.png",
       "slug": "responsive-design",
-      "updatedAt": "Dec 30, 2026",
-      "heroCtaText": "START A PROJECT",
-      "heroCtaDestination": "/start-project",
+      "heroImage": "/images/project_health_tracker.png",
+      "isPublished": true,
+      "metaDescription": "Mobile-first responsive websites by FLUXIFYDEV.",
       "relatedServices": [
         "web-design",
         "frontend-development",
         "seo"
       ],
-      "heroDescription": "We build responsive websites that deliver a smooth and consistent experience across desktops, tablets and mobile devices.",
-      "heroHeadline": "ONE WEBSITE. EVERY SCREEN. PERFECT EXPERIENCE.",
+      "displayOrder": 3,
+      "id": "svc-3",
       "features": [
         {
-          "description": "Prioritizing clarity, legibility, and speed on handheld screens first.",
-          "title": "Mobile-first Design"
+          "title": "Mobile-first Design",
+          "description": "Prioritizing clarity, legibility, and speed on handheld screens first."
         },
         {
           "description": "Balanced grid proportions and touch-ready spacing for medium-sized viewports.",
@@ -135,50 +146,26 @@
           "description": "Generous tap targets and natural gesture flows for mobile visitors."
         },
         {
-          "title": "Cross-device Compatibility",
-          "description": "Tested across real iOS, Android, and desktop environments for reliable presentation."
+          "description": "Tested across real iOS, Android, and desktop environments for reliable presentation.",
+          "title": "Cross-device Compatibility"
         }
       ],
-      "displayOrder": 3,
-      "introductionHeading": "FLUID ACROSS EVERY VIEWPORT.",
-      "metaDescription": "Mobile-first responsive websites by FLUXIFYDEV.",
-      "name": "Responsive Design",
-      "serviceNumber": "03",
-      "isFeatured": true,
-      "isPublished": true,
-      "status": "Published",
-      "seoTitle": "Responsive Design | FLUXIFYDEV",
-      "heroImage": "/images/project_health_tracker.png",
-      "icon": "devices",
       "contentSections": [],
-      "shortDescription": "We build responsive websites that deliver a smooth and consistent experience across desktops, tablets and mobile devices.",
+      "seoTitle": "Responsive Design | FLUXIFYDEV",
+      "isFeatured": true,
       "category": "Cross-Device UX",
-      "introductionDescription": "From compact smartphones to ultra-wide desktop monitors, every layout adapts cleanly without sacrificing typography or usability.",
-      "id": "svc-3"
+      "heroCtaText": "START A PROJECT"
     },
     {
-      "introductionHeading": "BUILT FOR SEARCH VISIBILITY.",
-      "slug": "seo",
-      "heroHeadline": "GET FOUND. GET NOTICED. GROW ONLINE.",
-      "isPublished": true,
-      "introductionImage": "/images/project_core_comet.png",
-      "heroCtaDestination": "/start-project",
-      "relatedServices": [
-        "web-design",
-        "frontend-development",
-        "responsive-design"
-      ],
-      "shortDescription": "We help businesses improve their online visibility with search-friendly website structures and SEO best practices.",
-      "updatedAt": "Dec 30, 2026",
-      "isFeatured": true,
+      "metaDescription": "Search-friendly website structures and SEO by FLUXIFYDEV.",
       "features": [
         {
           "title": "On-page SEO",
           "description": "Clean heading hierarchies, keyword-aligned copy structure, and semantic HTML."
         },
         {
-          "title": "Metadata Optimization",
-          "description": "Tailored page titles, meta descriptions, and Open Graph tags for every URL."
+          "description": "Tailored page titles, meta descriptions, and Open Graph tags for every URL.",
+          "title": "Metadata Optimization"
         },
         {
           "title": "Search-friendly Structure",
@@ -189,189 +176,198 @@
           "title": "Website Performance"
         },
         {
-          "description": "Structured business details and regional relevance to help local customers reach you.",
-          "title": "Local SEO Considerations"
+          "title": "Local SEO Considerations",
+          "description": "Structured business details and regional relevance to help local customers reach you."
         }
       ],
-      "status": "Published",
+      "serviceNumber": "04",
+      "introductionImage": "/images/project_core_comet.png",
+      "shortDescription": "We help businesses improve their online visibility with search-friendly website structures and SEO best practices.",
+      "seoTitle": "SEO Optimization | FLUXIFYDEV",
+      "heroHeadline": "GET FOUND. GET NOTICED. GROW ONLINE.",
       "heroDescription": "We help businesses improve their online visibility with search-friendly website structures and SEO best practices.",
       "heroCtaText": "START A PROJECT",
-      "metaDescription": "Search-friendly website structures and SEO by FLUXIFYDEV.",
-      "serviceNumber": "04",
+      "category": "Growth & Search",
       "introductionDescription": "Great design only works when customers can find you. We bake technical SEO, structured metadata, and fast performance into every build.",
-      "name": "SEO Optimization",
-      "heroImage": "/images/project_kerala_solar.png",
-      "seoTitle": "SEO Optimization | FLUXIFYDEV",
-      "id": "svc-4",
+      "introductionHeading": "BUILT FOR SEARCH VISIBILITY.",
+      "updatedAt": "Dec 30, 2026",
       "displayOrder": 4,
-      "contentSections": [],
+      "heroCtaDestination": "/start-project",
+      "isFeatured": true,
+      "status": "Published",
+      "heroImage": "/images/project_kerala_solar.png",
+      "slug": "seo",
       "icon": "trending_up",
-      "category": "Growth & Search"
+      "contentSections": [],
+      "id": "svc-4",
+      "name": "SEO Optimization",
+      "relatedServices": [
+        "web-design",
+        "frontend-development",
+        "responsive-design"
+      ],
+      "isPublished": true
     }
   ],
   "projects": [
     {
-      "url": "https://marketplacechoice.com",
-      "id": 1,
-      "category": "Business / Commerce",
-      "status": "Published",
-      "featured": true,
-      "description": "High-converting digital storefront engineered for local commerce discovery and fast mobile checkout.",
-      "thumb": "/images/project_marketplace_choice.png",
-      "tech": "Next.js, Shopify, Algolia",
+      "title": "Marketplace Choice",
       "order": 1,
-      "title": "Marketplace Choice"
+      "tech": "Next.js, Shopify, Algolia",
+      "category": "Business / Commerce",
+      "thumb": "/images/project_marketplace_choice.png",
+      "id": 1,
+      "featured": true,
+      "url": "https://marketplacechoice.com",
+      "description": "High-converting digital storefront engineered for local commerce discovery and fast mobile checkout.",
+      "status": "Published"
     },
     {
       "category": "CafÃ© / Hospitality",
+      "order": 2,
       "id": 2,
-      "status": "Published",
       "tech": "React, Stripe, Node.js",
+      "title": "Coffee House",
+      "description": "Editorial cafÃ© & restaurant web experience with interactive menu storytelling and table booking flow.",
       "thumb": "/images/project_coffee_house.png",
       "url": "https://coffeehouse.in",
-      "order": 2,
-      "description": "Editorial cafÃ© & restaurant web experience with interactive menu storytelling and table booking flow.",
-      "featured": true,
-      "title": "Coffee House"
-    },
-    {
-      "order": 3,
-      "tech": "React, Chart.js, PostgreSQL",
-      "title": "Health Tracker",
-      "id": 3,
-      "thumb": "/images/project_health_tracker.png",
-      "category": "App UI / Wellness",
-      "description": "Biometric and wellness dashboard UI focused on crisp data legibility and daily habit momentum.",
-      "status": "Published",
-      "featured": true,
-      "url": "https://healthtracker.app"
-    },
-    {
-      "description": "Clean-energy lead generation platform built for regional residential and commercial solar installations.",
-      "order": 4,
-      "url": "https://keralasolar.in",
-      "title": "Kerala Solar Power",
-      "category": "Energy / Enterprise",
-      "tech": "Next.js, Tailwind, SEO",
-      "id": 4,
-      "thumb": "/images/project_kerala_solar.png",
       "featured": true,
       "status": "Published"
     },
     {
-      "url": "https://corecomet.io",
-      "featured": true,
-      "id": 5,
+      "url": "https://healthtracker.app",
+      "order": 3,
+      "id": 3,
+      "title": "Health Tracker",
+      "category": "App UI / Wellness",
+      "tech": "React, Chart.js, PostgreSQL",
+      "thumb": "/images/project_health_tracker.png",
       "status": "Published",
-      "thumb": "/images/project_core_comet.png",
-      "category": "Dev / Tooling",
-      "title": "Core Comet",
-      "tech": "Next.js, TypeScript, GSAP",
-      "order": 5,
-      "description": "Developer-first product showcase combining dark brutalist documentation with rapid interactive demos."
+      "featured": true,
+      "description": "Biometric and wellness dashboard UI focused on crisp data legibility and daily habit momentum."
     },
     {
-      "thumb": "/images/project_cine_boopae.png",
-      "description": "Atmospheric film discovery and ticket booking interface designed with bold typographic hierarchy.",
-      "featured": true,
-      "order": 6,
+      "tech": "Next.js, Tailwind, SEO",
       "status": "Published",
-      "title": "Cine Boopae",
-      "id": 6,
+      "id": 4,
+      "category": "Energy / Enterprise",
+      "order": 4,
+      "featured": true,
+      "title": "Kerala Solar Power",
+      "url": "https://keralasolar.in",
+      "description": "Clean-energy lead generation platform built for regional residential and commercial solar installations.",
+      "thumb": "/images/project_kerala_solar.png"
+    },
+    {
+      "featured": true,
+      "thumb": "/images/project_core_comet.png",
+      "description": "Developer-first product showcase combining dark brutalist documentation with rapid interactive demos.",
+      "title": "Core Comet",
+      "order": 5,
+      "id": 5,
+      "tech": "Next.js, TypeScript, GSAP",
+      "status": "Published",
+      "category": "Dev / Tooling",
+      "url": "https://corecomet.io"
+    },
+    {
+      "order": 6,
       "tech": "Next.js, Tailwind, Framer",
+      "description": "Atmospheric film discovery and ticket booking interface designed with bold typographic hierarchy.",
+      "title": "Cine Boopae",
       "category": "UI / Cinema",
-      "url": "https://cineboopae.com"
+      "thumb": "/images/project_cine_boopae.png",
+      "id": 6,
+      "featured": true,
+      "url": "https://cineboopae.com",
+      "status": "Published"
     }
   ],
   "technologies": [
     {
-      "accent": true,
       "icon": "terminal",
-      "fontType": "display",
-      "order": 1,
       "row": 1,
       "name": "PYTHON",
-      "id": 1,
-      "category": "Automation"
-    },
-    {
-      "name": "HTML5",
-      "row": 1,
-      "id": 2,
-      "icon": "code",
-      "category": "Semantic",
-      "order": 2,
-      "accent": false,
-      "fontType": "headline"
-    },
-    {
-      "accent": true,
-      "icon": "palette",
-      "id": 3,
-      "category": "Design",
-      "order": 3,
-      "row": 1,
       "fontType": "display",
+      "accent": true,
+      "id": 1,
+      "category": "Automation",
+      "order": 1
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "fontType": "headline",
+      "row": 1,
+      "accent": false,
+      "name": "HTML5",
+      "category": "Semantic",
+      "icon": "code"
+    },
+    {
+      "fontType": "display",
+      "row": 1,
+      "id": 3,
+      "order": 3,
+      "accent": true,
+      "category": "Design",
+      "icon": "palette",
       "name": "CSS3"
     },
     {
-      "accent": false,
-      "fontType": "headline",
-      "category": "UX",
-      "id": 4,
-      "row": 1,
       "icon": "bolt",
+      "id": 4,
+      "category": "UX",
+      "row": 1,
+      "fontType": "headline",
       "name": "JAVASCRIPT",
+      "accent": false,
       "order": 4
     },
     {
       "order": 5,
-      "fontType": "display",
+      "row": 2,
+      "category": "UI Apps",
+      "id": 5,
       "icon": "animation",
       "name": "REACT",
-      "id": 5,
-      "accent": true,
-      "category": "UI Apps",
-      "row": 2
+      "fontType": "display",
+      "accent": true
     },
     {
-      "id": 6,
-      "category": "Reactive",
-      "fontType": "headline",
-      "order": 6,
-      "icon": "draw",
       "row": 2,
+      "category": "Reactive",
+      "order": 6,
+      "fontType": "headline",
+      "id": 6,
+      "icon": "draw",
       "accent": false,
       "name": "VUE"
     },
     {
-      "id": 7,
-      "accent": false,
-      "category": "APIs",
-      "icon": "dns",
-      "row": 2,
       "name": "NODE.JS",
       "order": 7,
-      "fontType": "headline"
+      "icon": "dns",
+      "accent": false,
+      "fontType": "headline",
+      "id": 7,
+      "row": 2,
+      "category": "APIs"
     },
     {
-      "category": "Performance",
-      "accent": true,
-      "row": 2,
       "fontType": "display",
-      "order": 8,
       "id": 8,
       "name": "C++",
-      "icon": "storage"
+      "category": "Performance",
+      "icon": "storage",
+      "order": 8,
+      "row": 2,
+      "accent": true
     }
   ],
   "team": [
     {
-      "id": 1,
-      "bio": "Leads full-stack engineering, web architecture, and client technical strategy across Kerala & global markets.",
       "name": "Nazal Rahman",
-      "role": "Founder & Developer",
-      "photo": "/images/team_nazal_rahman.png",
       "links": [
         {
           "href": "https://github.com",
@@ -381,66 +377,44 @@
           "label": "LinkedIn",
           "href": "https://linkedin.com"
         }
-      ]
+      ],
+      "photo": "/images/team_nazal_rahman.png",
+      "role": "Founder & Developer",
+      "id": 1,
+      "bio": "Leads full-stack engineering, web architecture, and client technical strategy across Kerala & global markets."
     },
     {
-      "id": 2,
+      "links": [],
       "role": "Co-founder & Designer",
-      "name": "Aslah Jinan",
-      "links": [
-        {
-          "href": "https://dribbble.com",
-          "label": "Dribbble"
-        },
-        {
-          "label": "LinkedIn",
-          "href": "https://linkedin.com"
-        }
-      ],
       "photo": "/images/team_aslah_jinan.png",
+      "id": 2,
+      "name": "Aslah Jinan",
       "bio": "Shapes kinetic typography systems, Swiss editorial layouts, and high-converting UI experiences."
     },
     {
-      "id": 4,
-      "bio": "Drives SEO strategy, local market positioning, and conversion performance for client launches.",
-      "role": "Marketing Manager",
-      "name": "Abdul Latheef",
-      "photo": "/images/team_abdul_latheef.png",
-      "links": [
-        {
-          "href": "https://linkedin.com",
-          "label": "LinkedIn"
-        },
-        {
-          "href": "https://x.com",
-          "label": "X"
-        }
-      ]
-    },
-    {
+      "role": "Client Manager",
+      "id": 1798700523643,
+      "name": "Lijin Raj K V",
       "bio": "Creative digital specialist at FLUXIFYDEV.",
       "photo": "/images/team_abdul_manaf.png",
       "links": [
         {
-          "href": "https://linkedin.com",
-          "label": "LinkedIn"
+          "label": "LinkedIn",
+          "href": "https://linkedin.com"
         }
-      ],
-      "id": 1798700523643,
-      "role": "Client Manager",
-      "name": "Lijin Raj K V"
+      ]
     }
   ],
   "faqs": [
     {
-      "id": 1,
       "q": "What types of businesses does Fluxify work with?",
+      "id": 1,
       "a": "Fluxify specializes in creating websites for local businesses including shops, restaurants, gyms, cafes, retail stores, and small service providers. We understand the unique needs of local businesses and create solutions that attract more customers."
     },
     {
-      "q": "How long does it take to build a website?",
       "id": 2,
-      "a": "Most projects are completed within 5â€“10 business days depending on complexity. We follow a streamlined 4-step process: Discovery, Design, Development, and Launch to deliver your website quickly without compromising quality."
+      "a": "Most projects are completed within 5â€“10 business days depending on complexity. We follow a streamlined 4-step process: Discovery, Design, Development, and Launch to deliver your website quickly without compromising quality.",
+      "q": "How long does it take to build a website?"
     },
     {
       "q": "Do you provide SEO optimization with websites?",
@@ -448,14 +422,14 @@
       "a": "Yes! Every website we build includes on-page SEO optimization. We ensure proper meta tags, semantic HTML, fast loading speeds, and mobile responsiveness â€” all factors that help your website rank higher on Google and attract local customers."
     },
     {
-      "id": 4,
       "q": "Will my website work on mobile phones?",
-      "a": "Absolutely! All our websites are fully mobile responsive. We design with a mobile-first approach, ensuring your website looks and works perfectly on smartphones, tablets, and desktops."
+      "a": "Absolutely! All our websites are fully mobile responsive. We design with a mobile-first approach, ensuring your website looks and works perfectly on smartphones, tablets, and desktops.",
+      "id": 4
     },
     {
       "q": "Do you offer ongoing support after launch?",
-      "a": "Yes, we provide ongoing support and maintenance after your website goes live. Our team is available via WhatsApp and email for any updates, fixes, or questions you may have.",
-      "id": 5
+      "id": 5,
+      "a": "Yes, we provide ongoing support and maintenance after your website goes live. Our team is available via WhatsApp and email for any updates, fixes, or questions you may have."
     }
   ],
   "messages": [
@@ -474,443 +448,29 @@
   ],
   "testimonials": [
     {
-      "company": "Kerala Solar",
       "quote": "Fluxifydev doubled our inbound residential leads within 3 weeks of launch.",
-      "client": "Arjun Raj",
       "id": 1,
-      "published": true
+      "company": "Kerala Solar",
+      "published": true,
+      "client": "Arjun Raj"
     },
     {
-      "id": 2,
-      "quote": "Our online table & bean orders jumped 64% thanks to the fast mobile checkout.",
       "company": "Coffee House",
+      "quote": "Our online table & bean orders jumped 64% thanks to the fast mobile checkout.",
+      "id": 2,
       "published": true,
       "client": "Meera Thomas"
     }
   ],
   "media": [
     {
-      "publicId": "cld-sample-2",
-      "id": "cld-cld-sample-2",
-      "size": "578 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242704/cld-sample-2.jpg",
+      "id": "cld-Gemini_Generated_Image_6178fd3572806b44",
+      "name": "Gemini_Generated_Image_6178fd3572806b44.png",
       "type": "general",
-      "name": "cld-sample-2.jpg",
+      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1798734508/Gemini_Generated_Image_6178fd3572806b44.png",
+      "size": "7.16 MB",
+      "publicId": "Gemini_Generated_Image_6178fd3572806b44",
       "source": "cloudinary"
-    },
-    {
-      "source": "cloudinary",
-      "size": "885 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242704/cld-sample-3.jpg",
-      "type": "general",
-      "id": "cld-cld-sample-3",
-      "publicId": "cld-sample-3",
-      "name": "cld-sample-3.jpg"
-    },
-    {
-      "name": "cld-sample-4.jpg",
-      "source": "cloudinary",
-      "publicId": "cld-sample-4",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242705/cld-sample-4.jpg",
-      "size": "799 KB",
-      "id": "cld-cld-sample-4"
-    },
-    {
-      "publicId": "cld-sample-5",
-      "id": "cld-cld-sample-5",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242705/cld-sample-5.jpg",
-      "source": "cloudinary",
-      "size": "370 KB",
-      "name": "cld-sample-5.jpg"
-    },
-    {
-      "name": "main-sample.png",
-      "source": "cloudinary",
-      "publicId": "main-sample",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242705/main-sample.png",
-      "size": "1.78 MB",
-      "type": "general",
-      "id": "cld-main-sample"
-    },
-    {
-      "id": "cld-samples_animals_kitten-playing",
-      "size": "6.31 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242695/samples/animals/kitten-playing.gif",
-      "type": "general",
-      "source": "cloudinary",
-      "publicId": "samples/animals/kitten-playing",
-      "name": "kitten-playing.gif"
-    },
-    {
-      "name": "three-dogs.jpg",
-      "source": "cloudinary",
-      "type": "general",
-      "publicId": "samples/animals/three-dogs",
-      "size": "835 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242693/samples/animals/three-dogs.jpg",
-      "id": "cld-samples_animals_three-dogs"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242698/samples/balloons.jpg",
-      "size": "114 KB",
-      "source": "cloudinary",
-      "name": "balloons.jpg",
-      "id": "cld-samples_balloons",
-      "publicId": "samples/balloons"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242693/samples/bike.jpg",
-      "size": "465 KB",
-      "source": "cloudinary",
-      "name": "bike.jpg",
-      "id": "cld-samples_bike",
-      "publicId": "samples/bike"
-    },
-    {
-      "name": "breakfast.jpg",
-      "source": "cloudinary",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242699/samples/breakfast.jpg",
-      "size": "2.88 MB",
-      "id": "cld-samples_breakfast",
-      "publicId": "samples/breakfast"
-    },
-    {
-      "publicId": "samples/canvas",
-      "source": "cloudinary",
-      "name": "canvas.jpg",
-      "id": "cld-samples_canvas",
-      "size": "60 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242703/samples/canvas.jpg",
-      "type": "general"
-    },
-    {
-      "name": "chair.png",
-      "source": "cloudinary",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242702/samples/chair.png",
-      "size": "127 KB",
-      "publicId": "samples/chair",
-      "id": "cld-samples_chair"
-    },
-    {
-      "source": "cloudinary",
-      "name": "chair-and-coffee-table.jpg",
-      "publicId": "samples/chair-and-coffee-table",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242701/samples/chair-and-coffee-table.jpg",
-      "size": "63 KB",
-      "id": "cld-samples_chair-and-coffee-table"
-    },
-    {
-      "id": "cld-samples_cloudinary-group",
-      "source": "cloudinary",
-      "name": "cloudinary-group.jpg",
-      "publicId": "samples/cloudinary-group",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242695/samples/cloudinary-group.jpg",
-      "size": "2.72 MB"
-    },
-    {
-      "type": "general",
-      "size": "161 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242702/samples/coffee.jpg",
-      "publicId": "samples/coffee",
-      "source": "cloudinary",
-      "id": "cld-samples_coffee",
-      "name": "coffee.jpg"
-    },
-    {
-      "id": "cld-samples_cup-on-a-table",
-      "source": "cloudinary",
-      "name": "cup-on-a-table.jpg",
-      "publicId": "samples/cup-on-a-table",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242702/samples/cup-on-a-table.jpg",
-      "size": "131 KB"
-    },
-    {
-      "source": "cloudinary",
-      "id": "cld-samples_dessert-on-a-plate",
-      "type": "general",
-      "size": "341 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242702/samples/dessert-on-a-plate.jpg",
-      "publicId": "samples/dessert-on-a-plate",
-      "name": "dessert-on-a-plate.jpg"
-    },
-    {
-      "publicId": "samples/ecommerce/accessories-bag",
-      "name": "accessories-bag.jpg",
-      "source": "cloudinary",
-      "id": "cld-samples_ecommerce_accessories-bag",
-      "size": "1.39 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242694/samples/ecommerce/accessories-bag.jpg",
-      "type": "general"
-    },
-    {
-      "source": "cloudinary",
-      "publicId": "samples/ecommerce/car-interior-design",
-      "name": "car-interior-design.jpg",
-      "id": "cld-samples_ecommerce_car-interior-design",
-      "size": "1.20 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242694/samples/ecommerce/car-interior-design.jpg",
-      "type": "general"
-    },
-    {
-      "name": "leather-bag-gray.jpg",
-      "id": "cld-samples_ecommerce_leather-bag-gray",
-      "source": "cloudinary",
-      "publicId": "samples/ecommerce/leather-bag-gray",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242694/samples/ecommerce/leather-bag-gray.jpg",
-      "size": "1.26 MB",
-      "type": "general"
-    },
-    {
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242693/samples/ecommerce/shoes.png",
-      "size": "384 KB",
-      "type": "general",
-      "publicId": "samples/ecommerce/shoes",
-      "name": "shoes.png",
-      "id": "cld-samples_ecommerce_shoes",
-      "source": "cloudinary"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242695/samples/food/spices.jpg",
-      "size": "2.03 MB",
-      "id": "cld-samples_food_spices",
-      "publicId": "samples/food/spices",
-      "source": "cloudinary",
-      "name": "spices.jpg"
-    },
-    {
-      "source": "cloudinary",
-      "id": "cld-samples_imagecon-group",
-      "name": "imagecon-group.jpg",
-      "publicId": "samples/imagecon-group",
-      "size": "1.42 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242695/samples/imagecon-group.jpg",
-      "type": "general"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242693/samples/landscapes/architecture-signs.jpg",
-      "size": "923 KB",
-      "source": "cloudinary",
-      "publicId": "samples/landscapes/architecture-signs",
-      "name": "architecture-signs.jpg",
-      "id": "cld-samples_landscapes_architecture-signs"
-    },
-    {
-      "id": "cld-samples_landscapes_beach-boat",
-      "source": "cloudinary",
-      "name": "beach-boat.jpg",
-      "publicId": "samples/landscapes/beach-boat",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242694/samples/landscapes/beach-boat.jpg",
-      "size": "1.18 MB"
-    },
-    {
-      "source": "cloudinary",
-      "name": "girl-urban-view.jpg",
-      "publicId": "samples/landscapes/girl-urban-view",
-      "id": "cld-samples_landscapes_girl-urban-view",
-      "type": "general",
-      "size": "364 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242692/samples/landscapes/girl-urban-view.jpg"
-    },
-    {
-      "size": "7.49 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242696/samples/landscapes/landscape-panorama.jpg",
-      "type": "general",
-      "publicId": "samples/landscapes/landscape-panorama",
-      "name": "landscape-panorama.jpg",
-      "id": "cld-samples_landscapes_landscape-panorama",
-      "source": "cloudinary"
-    },
-    {
-      "name": "nature-mountains.jpg",
-      "source": "cloudinary",
-      "id": "cld-samples_landscapes_nature-mountains",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242695/samples/landscapes/nature-mountains.jpg",
-      "size": "3.02 MB",
-      "type": "general",
-      "publicId": "samples/landscapes/nature-mountains"
-    },
-    {
-      "source": "cloudinary",
-      "name": "logo.png",
-      "publicId": "samples/logo",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242703/samples/logo.png",
-      "size": "11 KB",
-      "type": "general",
-      "id": "cld-samples_logo"
-    },
-    {
-      "name": "look-up.jpg",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242700/samples/look-up.jpg",
-      "size": "405 KB",
-      "publicId": "samples/look-up",
-      "source": "cloudinary",
-      "id": "cld-samples_look-up"
-    },
-    {
-      "name": "man-on-a-escalator.jpg",
-      "id": "cld-samples_man-on-a-escalator",
-      "publicId": "samples/man-on-a-escalator",
-      "size": "550 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242701/samples/man-on-a-escalator.jpg",
-      "type": "general",
-      "source": "cloudinary"
-    },
-    {
-      "id": "cld-samples_man-on-a-street",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242701/samples/man-on-a-street.jpg",
-      "size": "551 KB",
-      "type": "general",
-      "publicId": "samples/man-on-a-street",
-      "source": "cloudinary",
-      "name": "man-on-a-street.jpg"
-    },
-    {
-      "source": "cloudinary",
-      "id": "cld-samples_man-portrait",
-      "name": "man-portrait.jpg",
-      "publicId": "samples/man-portrait",
-      "size": "494 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242701/samples/man-portrait.jpg",
-      "type": "general"
-    },
-    {
-      "source": "cloudinary",
-      "id": "cld-samples_outdoor-woman",
-      "name": "outdoor-woman.jpg",
-      "type": "general",
-      "publicId": "samples/outdoor-woman",
-      "size": "91 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242701/samples/outdoor-woman.jpg"
-    },
-    {
-      "publicId": "samples/paper",
-      "id": "cld-samples_paper",
-      "size": "1.37 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242703/samples/paper.png",
-      "type": "general",
-      "source": "cloudinary",
-      "name": "paper.png"
-    },
-    {
-      "publicId": "samples/people/bicycle",
-      "id": "cld-samples_people_bicycle",
-      "source": "cloudinary",
-      "name": "bicycle.jpg",
-      "size": "1.08 MB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242694/samples/people/bicycle.jpg",
-      "type": "general"
-    },
-    {
-      "publicId": "samples/people/boy-snow-hoodie",
-      "source": "cloudinary",
-      "id": "cld-samples_people_boy-snow-hoodie",
-      "name": "boy-snow-hoodie.jpg",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242693/samples/people/boy-snow-hoodie.jpg",
-      "size": "568 KB"
-    },
-    {
-      "publicId": "samples/people/jazz",
-      "source": "cloudinary",
-      "id": "cld-samples_people_jazz",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242693/samples/people/jazz.jpg",
-      "size": "679 KB",
-      "type": "general",
-      "name": "jazz.jpg"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242703/samples/radial.avif",
-      "size": "4 KB",
-      "publicId": "samples/radial",
-      "name": "radial.avif",
-      "id": "cld-samples_radial",
-      "source": "cloudinary"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242704/samples/radial_02.png",
-      "size": "120 KB",
-      "source": "cloudinary",
-      "publicId": "samples/radial_02",
-      "name": "radial_02.png",
-      "id": "cld-samples_radial_02"
-    },
-    {
-      "publicId": "samples/shoe",
-      "source": "cloudinary",
-      "id": "cld-samples_shoe",
-      "name": "shoe.jpg",
-      "type": "general",
-      "size": "71 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242698/samples/shoe.jpg"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242699/samples/smile.jpg",
-      "size": "642 KB",
-      "publicId": "samples/smile",
-      "name": "smile.jpg",
-      "id": "cld-samples_smile",
-      "source": "cloudinary"
-    },
-    {
-      "publicId": "samples/two-ladies",
-      "name": "two-ladies.jpg",
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242697/samples/two-ladies.jpg",
-      "size": "207 KB",
-      "source": "cloudinary",
-      "id": "cld-samples_two-ladies"
-    },
-    {
-      "name": "upscale-face-1.jpg",
-      "source": "cloudinary",
-      "size": "18 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242702/samples/upscale-face-1.jpg",
-      "type": "general",
-      "id": "cld-samples_upscale-face-1",
-      "publicId": "samples/upscale-face-1"
-    },
-    {
-      "type": "general",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242704/samples/waves.png",
-      "size": "1.49 MB",
-      "publicId": "samples/waves",
-      "name": "waves.png",
-      "id": "cld-samples_waves",
-      "source": "cloudinary"
-    },
-    {
-      "name": "woman-on-a-football-field.jpg",
-      "publicId": "samples/woman-on-a-football-field",
-      "source": "cloudinary",
-      "size": "407 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242702/samples/woman-on-a-football-field.jpg",
-      "type": "general",
-      "id": "cld-samples_woman-on-a-football-field"
-    },
-    {
-      "publicId": "samples/zoom",
-      "name": "zoom.avif",
-      "id": "cld-samples_zoom",
-      "source": "cloudinary",
-      "type": "general",
-      "size": "3 KB",
-      "path": "https://res.cloudinary.com/dt4czsjbr/image/upload/v1781242703/samples/zoom.avif"
     },
     {
       "id": "m-1",
@@ -1315,35 +875,35 @@
     "whyUsHeadline": "YOUR BUSINESS DESERVES MORE THAN JUST A WEBSITE.",
     "whyUsItems": [
       {
-        "description": "We understand your requirements and create websites around your business identity.",
         "title": "BUILT FOR YOUR BUSINESS",
+        "description": "We understand your requirements and create websites around your business identity.",
         "number": "01"
       },
       {
-        "number": "02",
+        "title": "FAST DELIVERY",
         "description": "From concept to launch, we focus on efficient development and quality execution.",
-        "title": "FAST DELIVERY"
+        "number": "02"
       },
       {
         "description": "We stay connected to help your website remain updated and functional.",
-        "number": "03",
-        "title": "SUPPORT THAT CONTINUES"
+        "title": "SUPPORT THAT CONTINUES",
+        "number": "03"
       }
     ],
     "processSteps": [
       {
+        "number": "01",
         "description": "Understanding your business and objectives.",
-        "title": "DISCOVER",
-        "number": "01"
+        "title": "DISCOVER"
       },
       {
         "number": "02",
-        "title": "DESIGN",
-        "description": "Creating the visual identity and website experience."
+        "description": "Creating the visual identity and website experience.",
+        "title": "DESIGN"
       },
       {
-        "title": "DEVELOP",
         "description": "Building and testing your website.",
+        "title": "DEVELOP",
         "number": "03"
       },
       {
@@ -1359,16 +919,16 @@
       },
       {
         "description": "Focused on quality, speed, and real business results â€” direct collaboration with the people building your site.",
-        "highlight": true,
-        "title": "SMALL TEAM. BIG OUTPUT."
+        "title": "SMALL TEAM. BIG OUTPUT.",
+        "highlight": true
       },
       {
-        "description": "Get your website live within 5â€“10 business days through clear milestones and consistent communication.",
-        "title": "DAYS, NOT MONTHS."
+        "title": "DAYS, NOT MONTHS.",
+        "description": "Get your website live within 5â€“10 business days through clear milestones and consistent communication."
       },
       {
-        "title": "BUILT TO KEEP GROWING.",
-        "description": "Ongoing maintenance, SEO foundations, and scalable code so your website keeps bringing customers long after launch."
+        "description": "Ongoing maintenance, SEO foundations, and scalable code so your website keeps bringing customers long after launch.",
+        "title": "BUILT TO KEEP GROWING."
       }
     ],
     "footerClosingHeadline": "YOUR NEXT BIG MOVE STARTS ONLINE.",
@@ -1436,7 +996,7 @@
   ],
   "visitorAnalytics": {
     "totalUniqueVisitors": 7,
-    "totalPageViews": 33,
+    "totalPageViews": 35,
     "knownVisitorIds": [
       "2026-12:9d1bf422-4957-497e-aaaf-a6acc4099748",
       "2026-12:832bb5ef-3617-4e6e-a147-c776c2bf0baf",
@@ -1444,14 +1004,21 @@
       "2026-12:b9df447d-7d98-423a-91c9-54d7f0d3908f",
       "2026-12:a90980a0-5dd1-4c36-b0da-a5342a59d23c",
       "2026-12:e360f2f8-00b8-413f-9784-5e29f6532685",
-      "2026-12:7a619669-5339-414b-afd4-e092cd2a3636"
+      "2026-12:7a619669-5339-414b-afd4-e092cd2a3636",
+      "2027-01:9d1bf422-4957-497e-aaaf-a6acc4099748"
     ],
     "monthly": [
       {
-        "pageViews": 33,
+        "pageViews": 34,
         "label": "DEC",
         "monthKey": "2026-12",
         "uniqueVisitors": 7
+      },
+      {
+        "monthKey": "2027-01",
+        "label": "JAN",
+        "uniqueVisitors": 1,
+        "pageViews": 1
       }
     ],
     "pageCounts": {
@@ -1459,7 +1026,7 @@
       "/services": 3,
       "/contact": 1,
       "/start-project": 2,
-      "/": 26
+      "/": 28
     }
   }
 }

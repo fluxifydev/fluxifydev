@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { adminFetch } from "@/lib/admin-fetch";
+import ImagePickerField from "./ImagePickerField";
 import type {
   CmsMediaItem,
   CmsService,
@@ -14,6 +15,7 @@ interface ServiceFormModalProps {
   service: CmsService | null;
   allServices: CmsService[];
   mediaItems?: CmsMediaItem[];
+  onMediaChanged?: () => Promise<void> | void;
   onClose: () => void;
   onSaved: (saved: CmsService, openPreviewAfter: boolean) => void;
   onNotify: (msg: string, type?: "success" | "error") => void;
@@ -42,6 +44,7 @@ export default function ServiceFormModal({
   service,
   allServices,
   mediaItems = [],
+  onMediaChanged,
   onClose,
   onSaved,
   onNotify,
@@ -315,22 +318,18 @@ export default function ServiceFormModal({
               />
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
-              <label className="flex flex-col gap-gutter-xs sm:col-span-2">
-                <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                  Featured Image Path
-                </span>
-                <select
+              <div className="sm:col-span-2">
+                <ImagePickerField
+                  label="Featured Image"
                   value={heroImage}
-                  onChange={(e) => setHeroImage(e.target.value)}
-                  className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-                >
-                  {dynamicImageOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={setHeroImage}
+                  mediaItems={mediaItems}
+                  uploadType="project"
+                  onMediaChanged={onMediaChanged}
+                  onNotify={onNotify}
+                  compact
+                />
+              </div>
               <label className="flex items-center gap-gutter-sm pb-gutter-sm cursor-pointer">
                 <input
                   type="checkbox"
@@ -428,22 +427,16 @@ export default function ServiceFormModal({
                 className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
               />
             </label>
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-sm text-on-surface-variant uppercase">
-                Introduction Image
-              </span>
-              <select
-                value={introImage}
-                onChange={(e) => setIntroImage(e.target.value)}
-                className="w-full bg-surface text-on-surface border border-border px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
-              >
-                {dynamicImageOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ImagePickerField
+              label="Introduction Image"
+              value={introImage}
+              onChange={setIntroImage}
+              mediaItems={mediaItems}
+              uploadType="project"
+              onMediaChanged={onMediaChanged}
+              onNotify={onNotify}
+              compact
+            />
           </fieldset>
 
           {/* 4. DYNAMIC FEATURES & BENEFITS */}

@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { adminFetch } from "@/lib/admin-fetch";
-import type { CmsService } from "@/lib/cms-types";
+import type { CmsMediaItem, CmsService } from "@/lib/cms-types";
+import ImagePickerField from "./ImagePickerField";
 
 interface ServicePageEditorModalProps {
   open: boolean;
   service: CmsService | null;
+  mediaItems?: CmsMediaItem[];
+  onMediaChanged?: () => Promise<void> | void;
   onClose: () => void;
   onSaved: (updated: CmsService, openPreviewAfter: boolean) => void;
   onNotify: (msg: string, type?: "success" | "error") => void;
@@ -15,6 +18,8 @@ interface ServicePageEditorModalProps {
 export default function ServicePageEditorModal({
   open,
   service,
+  mediaItems = [],
+  onMediaChanged,
   onClose,
   onSaved,
   onNotify,
@@ -307,6 +312,15 @@ export default function ServicePageEditorModal({
                 <p className="font-body text-body-md text-on-surface-variant mt-gutter-xs">
                   {draft.introductionDescription}
                 </p>
+                {draft.introductionImage && (
+                  <div className="mt-gutter-md border border-border overflow-hidden">
+                    <img
+                      src={draft.introductionImage}
+                      alt={`${draft.name} introduction`}
+                      className="w-full h-40 object-cover"
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="p-gutter-xl">
@@ -342,14 +356,21 @@ export default function ServicePageEditorModal({
                 .map((sec) => (
                   <div
                     key={sec.id}
-                    className="p-gutter-lg border-t border-border bg-surface-container"
+                    className="p-gutter-lg border-t border-border bg-surface-container flex flex-col gap-gutter-sm"
                   >
                     <h4 className="font-headline text-subhead-lg text-on-surface uppercase">
                       {sec.heading || "SECTION HEADING"}
                     </h4>
-                    <p className="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+                    <p className="font-body text-body-md text-on-surface-variant">
                       {sec.body}
                     </p>
+                    {sec.image && (
+                      <img
+                        src={sec.image}
+                        alt={sec.heading || "Section visual"}
+                        className="w-full h-40 object-cover border border-border"
+                      />
+                    )}
                   </div>
                 ))}
 
@@ -406,6 +427,16 @@ export default function ServicePageEditorModal({
                   className="w-full bg-surface text-on-surface border border-border px-gutter-sm py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
                 />
               </label>
+              <ImagePickerField
+                label="Hero Image"
+                value={draft.heroImage || ""}
+                onChange={(val) => setDraft({ ...draft, heroImage: val })}
+                mediaItems={mediaItems}
+                uploadType="project"
+                onMediaChanged={onMediaChanged}
+                onNotify={onNotify}
+                compact
+              />
             </div>
           )}
 
@@ -437,6 +468,16 @@ export default function ServicePageEditorModal({
                   className="w-full bg-surface text-on-surface border border-border px-gutter-sm py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
                 />
               </label>
+              <ImagePickerField
+                label="Introduction Image"
+                value={draft.introductionImage || ""}
+                onChange={(val) => setDraft({ ...draft, introductionImage: val })}
+                mediaItems={mediaItems}
+                uploadType="project"
+                onMediaChanged={onMediaChanged}
+                onNotify={onNotify}
+                compact
+              />
             </div>
           )}
 
@@ -526,6 +567,20 @@ export default function ServicePageEditorModal({
                   className="w-full bg-surface text-on-surface border border-border px-gutter-sm py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0 rounded-none"
                 />
               </label>
+              <ImagePickerField
+                label="Section Image (Optional)"
+                value={activeCustomSection.image || ""}
+                onChange={(val) => {
+                  const next = [...draft.contentSections];
+                  next[customIndex] = { ...next[customIndex], image: val };
+                  setDraft({ ...draft, contentSections: next });
+                }}
+                mediaItems={mediaItems}
+                uploadType="general"
+                onMediaChanged={onMediaChanged}
+                onNotify={onNotify}
+                compact
+              />
             </div>
           )}
         </aside>
